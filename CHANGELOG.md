@@ -2,6 +2,8 @@
 
 ## 0.3.0
 
+- Bring the clock and date together, simplify search and shortcuts, and make the settings drawer easier to scan.
+- Let local wallpapers show through behind the dashboard while keeping text readable.
 - Import local JPEG, PNG, and WebP wallpapers and keep their original bytes for downloads and backups.
 - Browse the offline library, mark favorites, and organize images into collections.
 - Rotate wallpapers on new tabs, browser startup, or a schedule. Adjust framing, dimming, and crossfade.

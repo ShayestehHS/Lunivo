@@ -24,8 +24,13 @@ export const registry: Record<WidgetKind, (host: HTMLElement, widget: Widget) =>
     input.type = 'search';
     input.required = true;
     input.maxLength = 500;
-    label.append(widget.title, input);
+    const caption = document.createElement('span');
+    caption.className = 'visually-hidden';
+    caption.textContent = widget.title;
+    input.placeholder = widget.title;
+    label.append(caption, input);
     const button = document.createElement('button');
+    button.type = 'submit';
     button.textContent = 'Search';
     form.append(label, button);
     form.addEventListener('submit', event => {

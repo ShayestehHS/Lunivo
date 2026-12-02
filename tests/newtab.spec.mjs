@@ -84,6 +84,24 @@ test('the unpacked override opens offline with no remote requests or worker', as
   });
 });
 
+test('default clock and date read as one group above the utility widgets', async ({}, info) => {
+  await withProfile(async launch => {
+    const page = await newTab(await launch({ offline: true, colorScheme: 'dark', viewport: { width: 1440, height: 900 } }));
+    await ready(page);
+    const clock = await page.getByRole('region', { name: 'Clock' }).locator('time').boundingBox();
+    const date = await page.getByRole('region', { name: 'Date' }).locator('time').boundingBox();
+    const search = await page.getByRole('searchbox').boundingBox();
+    expect(date.y - clock.y - clock.height).toBeLessThan(12);
+    expect(date.y - clock.y - clock.height).toBeLessThan(search.y - date.y - date.height);
+    await page.screenshot({ path: info.outputPath('desktop-dashboard.png') });
+    await settings(page).click();
+    const widgets = await page.getByRole('heading', { name: 'Widgets', exact: true }).boundingBox();
+    const applyBox = await apply(page).boundingBox();
+    expect(widgets.y + widgets.height).toBeLessThan(applyBox.y);
+    await page.screenshot({ path: info.outputPath('desktop-settings.png') });
+  });
+});
+
 test('keyboard appearance choice updates both tabs and survives restart', async ({}, info) => {
   await withProfile(async launch => {
     const context = await launch({ offline: true, colorScheme: 'light', viewport: { width: 390, height: 640 } });

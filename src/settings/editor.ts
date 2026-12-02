@@ -153,6 +153,7 @@ export function openEditor(base: Config, actions: Actions): Editor {
 
   function render() {
     const appearance = element('section');
+    appearance.className = 'editor-appearance';
     appearance.append(element('h3', 'Appearance'),
       choice('Theme', draft.theme, [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']], theme => update({ theme })),
       choice('Accent', draft.accent, [['sage', 'Sage'], ['sky', 'Sky'], ['amber', 'Amber']], accent => update({ accent })),
