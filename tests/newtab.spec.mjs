@@ -190,6 +190,7 @@ test('dashboard layout and bookmark edits persist; search navigates only on subm
     await editor.getByRole('button', { name: 'Add bookmark', exact: true }).click();
     await expect(page.getByRole('link', { name: 'Example notes' })).toHaveAttribute('href', 'https://example.test/notes');
     await apply(page).click();
+    await expect(editor).toHaveCount(0);
     await page.reload();
     await expect(page.getByRole('region', { name: 'Another date', exact: true })).toBeVisible();
     await expect(page.getByRole('link', { name: 'Example notes' })).toBeVisible();
@@ -224,6 +225,7 @@ test('drag, lock and backup preserve widget order across editing and reload', as
     await expect(page.getByRole('region', { name: 'My clock' })).toBeVisible();
     await expect.poll(order).toEqual(reordered);
     await apply(page).click();
+    await expect(editor).toHaveCount(0);
     await page.reload();
     await expect.poll(order).toEqual(reordered);
   });
