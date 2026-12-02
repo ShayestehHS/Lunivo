@@ -9,6 +9,7 @@ const theme = page => page.getByRole('combobox', { name: 'Theme' });
 const rendered = (page, mode) => expect(page.locator('html')).toHaveCSS('color-scheme', mode);
 const settings = page => page.getByRole('button', { name: 'Settings', exact: true });
 const apply = page => page.getByRole('button', { name: 'Apply', exact: true });
+const category = (page, name) => page.getByRole('tab', { name, exact: true });
 
 async function withProfile(run) {
   const dir = await mkdtemp(`${tmpdir()}/lunivo-test-`);
@@ -83,6 +84,7 @@ test('the unpacked override opens offline with no remote requests or worker', as
     await settings(page).click();
     await expect(theme(page)).toBeVisible();
     await expect.poll(() => scripts.some(url => url === `${extensionOrigin}settings/editor.js`)).toBe(true);
+    expect(startupModules).toContain(`${extensionOrigin}settings/editor.css`);
   });
 });
 
@@ -100,10 +102,14 @@ test('default clock and date read as one group above the utility widgets', async
     expect(date.y - clock.y - clock.height).toBeLessThan(search.y - date.y - date.height);
     await page.screenshot({ path: info.outputPath('desktop-dashboard.png') });
     await settings(page).click();
-    const widgets = await page.getByRole('heading', { name: 'Widgets', exact: true }).boundingBox();
+    const appearance = await page.getByRole('tabpanel', { name: 'Appearance' }).boundingBox();
     const applyBox = await apply(page).boundingBox();
-    expect(widgets.y + widgets.height).toBeLessThan(applyBox.y);
-    await page.screenshot({ path: info.outputPath('desktop-settings.png') });
+    expect(appearance.y + appearance.height).toBeLessThan(applyBox.y);
+    await page.screenshot({ path: info.outputPath('desktop-settings.png'), animations: 'disabled' });
+    await category(page, 'Appearance').focus();
+    await page.keyboard.press('ArrowDown');
+    await expect(category(page, 'Widgets')).toBeFocused();
+    await page.screenshot({ path: info.outputPath('desktop-widgets.png'), animations: 'disabled' });
   });
 });
 
@@ -130,13 +136,17 @@ test('keyboard appearance choice updates both tabs and survives restart', async 
     await rendered(second, 'light');
     await first.getByRole('button', { name: 'Cancel' }).click();
     await rendered(first, 'light');
+    expect(await theme(first).count()).toBe(0);
     await settings(first).click();
     await theme(first).selectOption('dark');
+    await rendered(first, 'dark');
     await apply(first).click();
+    await expect(settings(first)).toHaveAttribute('aria-expanded', 'false');
+    await rendered(first, 'dark');
     await rendered(second, 'dark');
     await settings(second).click();
     await theme(second).selectOption('light');
-    await second.screenshot({ path: info.outputPath('narrow-editor.png') });
+    await second.screenshot({ path: info.outputPath('narrow-editor.png'), animations: 'disabled' });
     await apply(second).click();
     await rendered(first, 'light');
     await first.screenshot({ path: info.outputPath('narrow-light.png') });
@@ -147,6 +157,46 @@ test('keyboard appearance choice updates both tabs and survives restart', async 
     await theme(reopened).selectOption('system');
     await rendered(reopened, 'dark');
     await apply(reopened).click();
+  });
+});
+
+test('settings categories retain drafts and reveal invalid fields before saving', async ({}, info) => {
+  await withProfile(async launch => {
+    const page = await newTab(await launch({ colorScheme: 'light', reducedMotion: 'reduce', viewport: { width: 320, height: 640 } }));
+    await ready(page);
+    await settings(page).click();
+    const drawer = page.getByRole('complementary', { name: 'Dashboard settings' });
+    await expect(drawer.getByRole('tabpanel')).toHaveCount(1);
+    await expect(category(page, 'Appearance')).toBeFocused();
+    expect(await drawer.evaluate(node => node.getAnimations().length)).toBe(0);
+    await drawer.getByRole('radio', { name: 'Sky' }).check();
+    await expect(page.locator('html')).toHaveAttribute('data-accent', 'sky');
+    await category(page, 'Appearance').focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(category(page, 'Widgets')).toBeFocused();
+    await expect(category(page, 'Widgets')).toHaveAttribute('aria-selected', 'true');
+    await expect(theme(page)).toBeHidden();
+    await drawer.locator('summary').filter({ hasText: /^Clock$/ }).click();
+    const title = drawer.getByRole('textbox', { name: 'Widget title' });
+    await title.fill('');
+    await category(page, 'Backup').click();
+    await apply(page).click();
+    await expect(category(page, 'Widgets')).toHaveAttribute('aria-selected', 'true');
+    await expect(title).toBeFocused();
+    await title.fill('Local clock');
+    await category(page, 'Appearance').click();
+    await expect(drawer.getByRole('radio', { name: 'Sky' })).toBeChecked();
+    expect(await category(page, 'Appearance').evaluate(tab => {
+      const label = document.createRange();
+      label.selectNodeContents(tab);
+      return label.getClientRects().length;
+    })).toBe(1);
+    expect(await drawer.evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
+    expect(await drawer.getByRole('tabpanel').evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
+    await page.screenshot({ path: info.outputPath('narrow-settings.png') });
+    await drawer.getByRole('button', { name: 'Close settings' }).click();
+    await expect(settings(page)).toBeFocused();
+    await expect(page.locator('html')).not.toHaveAttribute('data-accent', 'sky');
   });
 });
 
@@ -200,6 +250,7 @@ test('dashboard layout and bookmark edits persist; search navigates only on subm
     const page = await newTab(context);
     await settings(page).click();
     const editor = page.getByRole('complementary');
+    await category(page, 'Widgets').click();
     await editor.getByRole('combobox', { name: 'Widget type' }).selectOption('date');
     await editor.getByRole('button', { name: 'Add widget' }).click();
     const newDate = editor.locator('details[open]');
@@ -230,6 +281,7 @@ test('drag, lock and backup preserve widget order across editing and reload', as
     const page = await newTab(await launch({ viewport: { width: 1280, height: 900 } }));
     await settings(page).click();
     const editor = page.getByRole('complementary');
+    await category(page, 'Widgets').click();
     const rows = editor.locator('ol.editor-list').first().locator(':scope > li');
     const order = () => page.locator('#dashboard > section').evaluateAll(nodes => nodes.map(node => node.dataset.widget));
     const reordered = ['date', 'clock', 'search', 'bookmarks'];
@@ -239,6 +291,7 @@ test('drag, lock and backup preserve widget order across editing and reload', as
     await rows.nth(1).locator('summary').click();
     await editor.getByRole('textbox', { name: 'Widget title' }).fill('My clock');
     await expect(editor.getByRole('combobox', { name: 'Width', exact: true })).toBeDisabled();
+    await category(page, 'Backup').click();
     const download = page.waitForEvent('download');
     await editor.getByRole('button', { name: 'Export dashboard' }).click();
     const backup = await readFile(await (await download).path());

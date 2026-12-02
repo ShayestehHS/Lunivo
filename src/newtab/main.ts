@@ -48,11 +48,13 @@ function receive(value: Config | Error): void {
 }
 
 open.addEventListener('click', async () => {
-  if (editor || opening || !committed) return;
+  if (editor) { editor.close(); return; }
+  if (opening || !committed) return;
   opening = open.disabled = true;
   try {
     // The settings UI must stay off the new-tab startup path.
-    const { openEditor } = await import('../settings/editor.js');
+    const { loadEditorStyles, openEditor } = await import('../settings/editor.js');
+    await loadEditorStyles();
     if (!committed) return;
     editor = openEditor(committed, {
       preview: render,
@@ -62,10 +64,12 @@ open.addEventListener('click', async () => {
       },
       close() {
         editor = undefined;
+        open.setAttribute('aria-expanded', 'false');
         render(committed ?? decodeConfig(undefined));
         open.focus();
       },
     });
+    open.setAttribute('aria-expanded', 'true');
   } catch {
     status.textContent = 'Settings could not be opened.';
   } finally {

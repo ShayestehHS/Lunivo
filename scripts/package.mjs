@@ -32,14 +32,14 @@ async function files(dir, prefix = '') {
 }
 
 const paths = await files(source);
-const sizes = { javascript: 0, wallpaperStartupJavaScript: 0, css: 0, deferredJavaScript: 0 };
+const sizes = { javascript: 0, wallpaperStartupJavaScript: 0, css: 0, deferredJavaScript: 0, deferredCss: 0 };
 for (const path of paths) {
   if (path.endsWith('.js')) {
     const bucket = /^wallpapers\/(view|store|rotation)\.js$/.test(path) ? 'wallpaperStartupJavaScript'
       : /^(settings|wallpapers)\//.test(path) ? 'deferredJavaScript' : 'javascript';
     sizes[bucket] += (await readFile(join(source, path))).length;
   }
-  if (path.endsWith('.css')) sizes.css += (await readFile(join(source, path))).length;
+  if (path.endsWith('.css')) sizes[path.startsWith('settings/') ? 'deferredCss' : 'css'] += (await readFile(join(source, path))).length;
 }
 const budgets = JSON.parse(await readFile('benchmarks/budgets.json', 'utf8'));
 if (sizes.javascript + sizes.wallpaperStartupJavaScript >= budgets.startup_uncompressed_javascript_bytes_exclusive || sizes.css >= budgets.startup_uncompressed_css_bytes_exclusive) {

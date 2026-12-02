@@ -7,7 +7,7 @@ Lunivo is an offline-first Chrome new-tab extension with a clock, date, web sear
 1. Download `lunivo.zip` from [GitHub Releases](https://github.com/ShayestehHS/Lunivo/releases) and extract it. For a local build, use `releases/latest/unpacked/` instead.
 2. In Chrome, open `chrome://extensions` and enable **Developer mode**.
 3. Choose **Load unpacked** and select the directory containing `manifest.json`.
-4. Open a new tab. In a Phase 2 build, open **Settings** to preview dashboard changes. **Apply** saves them to all Lunivo tabs; **Cancel** restores the latest saved dashboard.
+4. Open a new tab. Use **Settings** to preview accents, rearrange widgets, or manage dashboard backups. **Apply** saves changes to all Lunivo tabs; **Cancel** or **Close settings** restores the latest saved dashboard.
 
 Chrome permits only one active new-tab override. If another extension wins, disable that extension’s override before testing Lunivo. Remove Lunivo in `chrome://extensions` to restore Chrome’s new tab.
 

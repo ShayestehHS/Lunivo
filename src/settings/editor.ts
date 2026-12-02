@@ -3,6 +3,19 @@ import { decodeConfig, labels, newWidget, PreferenceError, safeLink, widgetKinds
 export type Editor = { close(): void };
 type Actions = { preview(config: Config): void; apply(base: Config, draft: Config): Promise<void>; close(): void };
 
+export async function loadEditorStyles() {
+  const href = new URL('./editor.css', import.meta.url).href;
+  if (document.querySelector(`link[href="${href}"]`)) return;
+  const sheet = element('link');
+  sheet.rel = 'stylesheet';
+  sheet.href = href;
+  await new Promise<void>((resolve, reject) => {
+    sheet.onload = () => resolve();
+    sheet.onerror = () => { sheet.remove(); reject(new Error('Settings stylesheet could not be loaded.')); };
+    document.head.append(sheet);
+  });
+}
+
 function element<K extends keyof HTMLElementTagNameMap>(tag: K, text?: string): HTMLElementTagNameMap[K] {
   const node = document.createElement(tag);
   if (text !== undefined) node.textContent = text;
@@ -39,6 +52,27 @@ function field(label: string, value: string, maxLength: number, change: (value: 
   };
   wrapper.append(input);
   return wrapper;
+}
+
+function accentChoices(value: Config['accent'], change: (value: Config['accent']) => void) {
+  const group = element('fieldset');
+  group.className = 'editor-accents';
+  const legend = element('legend', 'Accent');
+  const choices = element('div');
+  for (const [key, name] of [['sage', 'Sage'], ['sky', 'Sky'], ['amber', 'Amber']] as const) {
+    const label = element('label');
+    const radio = element('input');
+    radio.type = 'radio';
+    radio.name = 'accent';
+    radio.value = key;
+    radio.checked = key === value;
+    radio.onchange = () => change(key);
+    label.dataset.accent = key;
+    label.append(radio, element('span', name));
+    choices.append(label);
+  }
+  group.append(legend, choices);
+  return group;
 }
 
 function move<T>(items: readonly T[], from: number, to: number) {
@@ -97,17 +131,50 @@ export function openEditor(base: Config, actions: Actions): Editor {
   let busy = false;
   let activeWidget: string | undefined;
   const widgetPanels = new Set<string>();
+  const wide = matchMedia('(min-width: 62rem)');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const categories = ['Appearance', 'Widgets', 'Backup'];
+  let selected = 0;
+  let entrance: Animation | undefined;
+  const scroll = [0, 0, 0];
   const panel = element('aside');
-  panel.id = 'editor';
+  panel.className = 'editor';
   panel.setAttribute('aria-labelledby', 'editor-title');
   const title = element('h2', 'Dashboard settings');
   title.id = 'editor-title';
-  title.tabIndex = -1;
+  const dismiss = button('×', close);
+  dismiss.className = 'editor-close';
+  dismiss.setAttribute('aria-label', 'Close settings');
   const header = element('header');
-  header.append(title, element('p', 'Preview changes here before applying them to all tabs.'));
+  const heading = element('div');
+  heading.append(title, element('p', 'Preview here. Apply to all tabs.'));
+  header.append(heading, dismiss);
   const form = element('form');
+  const layout = element('div');
+  layout.className = 'editor-layout';
+  const rail = element('div');
+  rail.className = 'editor-tabs';
+  rail.setAttribute('role', 'tablist');
+  rail.setAttribute('aria-label', 'Settings categories');
+  const tabs = categories.map((name, index) => {
+    const tab = button(name, () => select(index));
+    tab.id = `editor-tab-${index}`;
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', `editor-section-${index}`);
+    return tab;
+  });
+  rail.append(...tabs);
+  const sections = categories.map((_, index) => {
+    const section = element('section');
+    section.id = `editor-section-${index}`;
+    section.setAttribute('role', 'tabpanel');
+    section.setAttribute('aria-labelledby', tabs[index]!.id);
+    return section;
+  });
   const body = element('fieldset');
   body.className = 'editor-body';
+  body.append(...sections);
+  layout.append(rail, body);
   const status = element('p');
   status.setAttribute('role', 'status');
   const bar = element('div');
@@ -115,27 +182,87 @@ export function openEditor(base: Config, actions: Actions): Editor {
   const cancel = button('Cancel', close);
   const apply = element('button', 'Apply');
   apply.type = 'submit';
-  bar.append(status, cancel, apply);
-  form.append(body, bar);
+  const buttons = element('div');
+  buttons.append(cancel, apply);
+  bar.append(status, buttons);
+  form.append(layout, bar);
   panel.append(header, form);
+  document.querySelector('.editor[inert]')?.remove();
   document.body.append(panel);
   document.body.classList.add('editing');
   const initial = decodeConfig(undefined);
   const starter = initial.widgets.find(widget => widget.kind === 'bookmarks')!.links;
 
   function close() {
-    if (busy) return;
+    if (busy || panel.inert) return;
     document.removeEventListener('keydown', onKey);
-    panel.remove();
+    wide.removeEventListener('change', orient);
+    const openingStyle = entrance?.playState === 'running' ? getComputedStyle(panel) : undefined;
+    const from = { transform: openingStyle?.transform ?? 'none', opacity: openingStyle?.opacity ?? '1' };
+    entrance?.cancel();
+    panel.inert = true;
+    if (reducedMotion.matches) panel.remove();
+    else {
+      const exit = panel.animate([from, { transform: offset(), opacity: 0 }], {
+        duration: 150, easing: 'ease-in', fill: 'forwards',
+      });
+      exit.onfinish = () => panel.remove();
+    }
     document.body.classList.remove('editing');
     actions.close();
+    panel.setAttribute('aria-hidden', 'true');
   }
   function onKey(event: KeyboardEvent) {
     if (event.key === 'Escape' && !event.defaultPrevented && !busy) { event.preventDefault(); close(); }
   }
   document.addEventListener('keydown', onKey);
 
+  function offset() { return wide.matches ? 'translateX(1.25rem)' : 'translateY(1.25rem)'; }
+  function orient() { rail.setAttribute('aria-orientation', wide.matches ? 'vertical' : 'horizontal'); }
+  wide.addEventListener('change', orient);
+  orient();
+
+  function showCategory() {
+    tabs.forEach((tab, index) => {
+      const active = selected === index;
+      tab.tabIndex = active ? 0 : -1;
+      tab.setAttribute('aria-selected', String(active));
+      sections[index]!.hidden = !active;
+    });
+  }
+  function select(index: number) {
+    if (selected === index) return;
+    scroll[selected] = body.scrollTop;
+    selected = index;
+    showCategory();
+    body.scrollTop = scroll[index]!;
+  }
+  rail.onkeydown = event => {
+    const previous = wide.matches ? 'ArrowUp' : 'ArrowLeft';
+    const next = wide.matches ? 'ArrowDown' : 'ArrowRight';
+    const index = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1
+      : event.key === previous ? (selected + tabs.length - 1) % tabs.length
+      : event.key === next ? (selected + 1) % tabs.length : -1;
+    if (index < 0) return;
+    event.preventDefault();
+    select(index);
+    tabs[index]!.focus();
+  };
+  let revealingInvalid = false;
+  form.addEventListener('invalid', event => {
+    const target = event.target;
+    if (revealingInvalid || !(target instanceof HTMLElement)) return;
+    const index = sections.findIndex(section => section.contains(target));
+    if (index < 0) return;
+    revealingInvalid = true;
+    queueMicrotask(() => { revealingInvalid = false; });
+    select(index);
+    const details = target.closest('details');
+    if (details) details.open = true;
+  }, true);
+
   function update(patch: Partial<Config>, rebuild = false) {
+    if (panel.inert) return;
     // Keep an invalid field from being discarded by unrelated structural controls.
     if (rebuild && !form.reportValidity()) return;
     draft = { ...draft, ...patch };
@@ -154,17 +281,22 @@ export function openEditor(base: Config, actions: Actions): Editor {
   }
 
   function render() {
-    const appearance = element('section');
-    appearance.className = 'editor-appearance';
-    appearance.append(element('h3', 'Appearance'),
+    const appearance = sections[0]!;
+    const widgets = sections[1]!;
+    const backup = sections[2]!;
+    const hadContentFocus = body.contains(document.activeElement);
+    const scrollTop = body.scrollTop;
+    const appearanceRows = element('div');
+    appearanceRows.className = 'editor-appearance';
+    appearance.replaceChildren(element('h3', 'Appearance'), element('p', 'Adjust the colors and spacing of your new tab.'), appearanceRows);
+    appearanceRows.append(
       choice('Theme', draft.theme, [['system', 'System'], ['light', 'Light'], ['dark', 'Dark']], theme => update({ theme })),
-      choice('Accent', draft.accent, [['sage', 'Sage'], ['sky', 'Sky'], ['amber', 'Amber']], accent => update({ accent })),
+      accentChoices(draft.accent, accent => update({ accent })),
       choice('Widget surfaces', draft.surface, [['plain', 'Plain'], ['glass', 'Glass']], surface => update({ surface })),
       choice('Clock typeface', draft.typeface, [['serif', 'Serif'], ['system', 'System']], typeface => update({ typeface })),
-      choice('Spacing', draft.spacing, [['compact', 'Compact'], ['relaxed', 'Relaxed']], spacing => update({ spacing })),
+      choice('Spacing', draft.spacing, [['compact', 'Compact'], ['relaxed', 'Relaxed']], spacing => update({ spacing })));
+    widgets.replaceChildren(element('h3', 'Widgets'), element('p', 'Choose what you see and in what order.'),
       choice('Layout', draft.locked ? 'locked' : 'unlocked', [['unlocked', 'Unlocked'], ['locked', 'Locked']], value => update({ locked: value === 'locked' }, true)));
-    const widgets = element('section');
-    widgets.append(element('h3', 'Widgets'));
     const addRow = element('div');
     addRow.className = 'editor-row';
     let kind: WidgetKind = 'clock';
@@ -208,8 +340,9 @@ export function openEditor(base: Config, actions: Actions): Editor {
       list.append(row);
     }
     widgets.append(addRow, list);
-    const backup = element('section');
-    backup.append(element('h3', 'Backup'), button('Export dashboard', () => {
+    if (!draft.widgets.length) widgets.append(element('p', 'No widgets. Add one to show it on your new tab.'));
+    backup.className = 'editor-backup';
+    backup.replaceChildren(element('h3', 'Backup'), element('p', 'Save a copy of your dashboard or preview an imported copy.'), button('Export dashboard', () => {
       const url = URL.createObjectURL(new Blob([JSON.stringify(draft, null, 2)], { type: 'application/json' }));
       const link = element('a');
       link.href = url;
@@ -235,9 +368,10 @@ export function openEditor(base: Config, actions: Actions): Editor {
     };
     backupLabel.append(input);
     backup.append(backupLabel, button('Reset draft to defaults', () => update({ ...initial, revision: base.revision }, true)));
-    body.replaceChildren(appearance, widgets, backup);
+    body.scrollTop = scrollTop;
     activeWidget = undefined;
-    focus?.focus();
+    if (selected === 1 && focus) focus.focus();
+    else if (hadContentFocus) tabs[selected]!.focus({ preventScroll: true });
   }
 
   function bookmarkControls(widget: Widget) {
@@ -312,7 +446,8 @@ export function openEditor(base: Config, actions: Actions): Editor {
   }
 
   function setBusy(value: boolean) {
-    busy = body.disabled = apply.disabled = cancel.disabled = value;
+    busy = body.disabled = apply.disabled = cancel.disabled = dismiss.disabled = value;
+    for (const tab of tabs) tab.disabled = value;
   }
   form.onsubmit = async event => {
     event.preventDefault();
@@ -329,6 +464,12 @@ export function openEditor(base: Config, actions: Actions): Editor {
     } finally { setBusy(false); }
   };
   render();
-  title.focus();
+  showCategory();
+  if (!reducedMotion.matches) {
+    entrance = panel.animate([{ transform: offset(), opacity: 0 }, { transform: 'none', opacity: 1 }], {
+      duration: 220, easing: 'cubic-bezier(.2,.7,.2,1)',
+    });
+  }
+  tabs[selected]!.focus({ preventScroll: true });
   return { close };
 }
