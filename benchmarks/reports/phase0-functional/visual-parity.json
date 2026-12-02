@@ -1,0 +1,55 @@
+[
+  {
+    "image": "tests-parity-lit-offline-dashboard-and-cross-tab-settings.png",
+    "size": [
+      1280,
+      720
+    ],
+    "differenceBoundsFromVanilla": null
+  },
+  {
+    "image": "tests-parity-preact-offline-dashboard-and-cross-tab-settings.png",
+    "size": [
+      1280,
+      720
+    ],
+    "differenceBoundsFromVanilla": null
+  },
+  {
+    "image": "tests-parity-react-offline-dashboard-and-cross-tab-settings.png",
+    "size": [
+      1280,
+      720
+    ],
+    "differenceBoundsFromVanilla": [
+      418,
+      119,
+      465,
+      190
+    ]
+  },
+  {
+    "image": "tests-parity-solid-offline-dashboard-and-cross-tab-settings.png",
+    "size": [
+      1280,
+      720
+    ],
+    "differenceBoundsFromVanilla": null
+  },
+  {
+    "image": "tests-parity-svelte-offline-dashboard-and-cross-tab-settings.png",
+    "size": [
+      1280,
+      720
+    ],
+    "differenceBoundsFromVanilla": null
+  },
+  {
+    "image": "tests-parity-vanilla-offli-3eabb-oard-and-cross-tab-settings.png",
+    "size": [
+      1280,
+      720
+    ],
+    "differenceBoundsFromVanilla": null
+  }
+]

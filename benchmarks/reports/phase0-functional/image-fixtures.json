@@ -1,0 +1,27 @@
+{
+  "seed": 742,
+  "pillow": "10.2.0",
+  "images": [
+    {
+      "file": "hd.png",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 100074,
+      "sha256": "5114f22a0f9afdcf1298d4ccff8427eeaf8d8681c966eb0fc5f7b0d8fc04cd34"
+    },
+    {
+      "file": "4k.png",
+      "width": 3840,
+      "height": 2160,
+      "bytes": 367146,
+      "sha256": "c8953b1c95c56b20ba670c17bbc3a779a095f68a411b64bd34527714e18c92c2"
+    },
+    {
+      "file": "8k.png",
+      "width": 7680,
+      "height": 4320,
+      "bytes": 1419518,
+      "sha256": "3250037cb6141c79e93cb28a176aeba7bb05b82faf97a805b8416af93da4a9c9"
+    }
+  ]
+}

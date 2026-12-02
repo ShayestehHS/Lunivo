@@ -1,0 +1,10 @@
+body { margin: 0; font: 16px "DejaVu Sans", sans-serif; background: #e6e3d8; color: #222; }
+#wallpaper { position: fixed; inset: 0; width: 100%; height: 100%; visibility: hidden; }
+#wallpaper.visible { visibility: visible; }
+main { position: relative; padding: 2rem; }
+body.ready::after {
+  content: "";
+  position: fixed;
+  inset: 70% 8% 8% 70%;
+  background: #e07828;
+}

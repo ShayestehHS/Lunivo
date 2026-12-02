@@ -1,0 +1,3 @@
+cpu.max 200000 100000
+memory.max 2147483648
+memory.swap.max 0

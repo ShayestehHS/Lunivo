@@ -1,0 +1,17 @@
+T5 output: /dev/shm/lunivo-t5-record.kKzzPx
+
+Running 6 tests using 1 worker
+
+(node:3949926) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3949926) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/mv3.spec.ts:151:5 › offline new tab renders locally with its MV3 worker stopped (888ms)
+  ✓  2 tests/mv3.spec.ts:186:5 › two tabs merge disjoint drafts, reject same-field conflict and cancel to the latest shared commit (12.7s)
+  ✓  3 tests/mv3.spec.ts:253:5 › a rejected async mirror does not fail or undo canonical Apply (2.9s)
+  ✓  4 tests/mv3.spec.ts:289:5 › native deny and revoke fall back, imported widget waits for consent, and CSP blocks executable imports (4.8s)
+  ✓  5 tests/mv3.spec.ts:355:5 › a partial worker download survives forced stop and browser restart without duplicate job or asset (4.4s)
+  ✓  6 tests/mv3.spec.ts:421:5 › worker rejects a chunked body over the byte limit without storing an asset or retrying (2.1s)
+
+  6 passed (29.4s)
+Functional evidence (no timing): /dev/shm/lunivo-t5-record.kKzzPx/record.json

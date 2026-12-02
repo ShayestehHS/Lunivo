@@ -1,0 +1,7 @@
+
+Running 1 test using 1 worker
+
+  ✓  1 tests/storage.spec.ts:29:5 › real stores: deduplication, eviction, failures, recovery and restart (7.4s)
+
+  1 passed (8.9s)
+Functional record: /opt/lunivo/benchmarks/reports/phase0-functional/storage/record.json

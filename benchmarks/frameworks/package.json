@@ -1,0 +1,21 @@
+{
+  "name": "lunivo-framework-prototypes",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": {
+    "lit": "3.3.1",
+    "preact": "10.27.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "solid-js": "1.9.9",
+    "svelte": "4.2.20"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "3.1.2",
+    "@vitejs/plugin-react": "4.7.0",
+    "typescript": "5.9.3",
+    "vite": "5.4.21",
+    "vite-plugin-solid": "2.11.8"
+  }
+}

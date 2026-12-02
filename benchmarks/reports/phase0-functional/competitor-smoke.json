@@ -1,0 +1,42 @@
+[
+  {
+    "name": "stock",
+    "version": null,
+    "url": "chrome://new-tab-page/",
+    "title": "New Tab",
+    "text": "",
+    "status": "opened"
+  },
+  {
+    "name": "Bonjourr",
+    "version": "22.3.0",
+    "url": "chrome-extension://ielicgjmacgknopbdjmoljijafppclld/index.html",
+    "title": "New tab",
+    "text": "23:32\n\nTuesday, December 1\n\nGood Evening",
+    "status": "opened"
+  },
+  {
+    "name": "nightTab",
+    "version": "7.5.0",
+    "url": "chrome-extension://agpambbbjfeeafanbnbpdhdoledkjjde/index.html",
+    "title": "New Tab",
+    "text": "Drag header item to reorder\n23\n:\n32\nDrag header item to reorder\n1st\n/\nDec\nDrag header item to reorder\nClear search\nDrag header item to reorder\nAccent color\nAdd\nEdit groups and bookmarks\nOpen settings ",
+    "status": "opened"
+  },
+  {
+    "name": "Tabliss",
+    "version": "2.6.0",
+    "url": "chrome-extension://codnilmnedlepkhibbnbmbobkloidonm/index.html",
+    "title": "New Tab",
+    "text": "23:32\nGood night",
+    "status": "opened"
+  },
+  {
+    "name": "RenewedTab",
+    "version": "1.27.0",
+    "url": "chrome-extension://kkgakanmnejbnldppljaadckkndgkmhi/app/webext.html",
+    "title": "New Tab",
+    "text": "Welcome to Renewed Tab\nLanguage\nBahasa Melayu (ms)\nDeutsch (de)\nEnglish (en)\nEspañol (es)\nFrançais (fr)\nItaliano (it)\nLietuvių kalba (lt)\nNederlands (nl)\nPolski (pl)\nPortuguês (do Brasil) (pt-br)\nPort",
+    "status": "opened"
+  }
+]

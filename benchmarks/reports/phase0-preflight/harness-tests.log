@@ -1,0 +1,27 @@
+
+> lunivo-phase0-benchmarks@0.0.0 test
+> node --test harness/*.test.mjs
+
+✔ keeps a slow successful arm, excludes an invalid pair from paired estimates, and withholds sparse intervals (2.655925ms)
+✔ resamples whole blocks, not independently shuffled arms (23.377524ms)
+{"probeImage":"sha256:a72b4433de1cf7d6bae0c4cee74d0547f58601a643b3375f070c51600d63b6b2","cgroup":"/system.slice/docker-ebcab4d68bad9179d0fcc0140d0edf1e5105c439b434f5bcbec652259d7cceb5.scope","limits":{"cpu.max":"200000 100000","memory.max":"2147483648","memory.swap.max":"0","memory.high":"max","cpuset.cpus.effective":"0-15"},"processPid":3971144,"driverCgroup":"/user.slice/user-1000.slice/session-2.scope","shmBytes":536870912}
+✔ resolves container CDP PIDs to host PIDs even with nested Chrome namespaces (7.176791ms)
+✔ refuses equal and nested driver cgroups, subgroups, and unexpected members (4.833545ms)
+✔ refuses a shared daemon and sustained host load even on a many-core host (2.723346ms)
+✔ the common CLI refuses an unimplemented suite before creating an output directory (82.19253ms)
+✔ cached Debian: dedicated cgroup and offline bidirectional stdio (600.174154ms)
+✔ rejects incorrect leaf limits, tighter ancestors, and an undersized effective cpuset (12.792989ms)
+✔ Chrome version and source revision must both match the official pin (0.544528ms)
+✔ opening the stock page or a different extension is not a successful override (1.269264ms)
+✔ calibration refuses missing presentation evidence, an ineffective delay, and shifted FCP (0.870836ms)
+✔ the legacy container entrypoint refuses to drive Chrome from the measured cgroup (92.10066ms)
+✔ failed trials survive the JSON to Markdown conversion alongside successful trials (2.308529ms)
+✔ built-in controls count FCP observations without requiring a dashboard marker (0.497483ms)
+ℹ tests 14
+ℹ suites 0
+ℹ pass 14
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 828.934847

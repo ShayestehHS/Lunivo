@@ -1,0 +1,13 @@
+{
+  "manifest_version": 3,
+  "name": "Lunivo T5 disposable fixture",
+  "version": "0.0.1",
+  "chrome_url_overrides": { "newtab": "index.html" },
+  "background": { "service_worker": "worker.js", "type": "module" },
+  "permissions": ["storage"],
+  "optional_permissions": ["bookmarks"],
+  "optional_host_permissions": ["http://127.0.0.1/*"],
+  "content_security_policy": {
+    "extension_pages": "default-src 'none'; script-src 'self'; style-src 'self'; frame-src 'self'; connect-src http://127.0.0.1:*; object-src 'none'; base-uri 'none'; form-action 'none'"
+  }
+}

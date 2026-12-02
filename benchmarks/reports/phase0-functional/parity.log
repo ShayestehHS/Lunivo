@@ -1,0 +1,14 @@
+
+Running 6 tests using 1 worker
+
+
+
+
+
+[1A[2K[1/6] tests/parity.spec.ts:8:7 › vanilla: offline dashboard and cross-tab settings
+[1A[2K[2/6] tests/parity.spec.ts:8:7 › svelte: offline dashboard and cross-tab settings
+[1A[2K[3/6] tests/parity.spec.ts:8:7 › solid: offline dashboard and cross-tab settings
+[1A[2K[4/6] tests/parity.spec.ts:8:7 › preact: offline dashboard and cross-tab settings
+[1A[2K[5/6] tests/parity.spec.ts:8:7 › lit: offline dashboard and cross-tab settings
+[1A[2K[6/6] tests/parity.spec.ts:8:7 › react: offline dashboard and cross-tab settings
+[1A[2K  6 passed (1.1m)

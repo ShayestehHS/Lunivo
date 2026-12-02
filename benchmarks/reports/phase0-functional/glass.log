@@ -1,0 +1,8 @@
+
+Running 2 tests using 1 worker
+
+
+  ✓  1 benchmarks/tests/rendering.spec.ts:32:5 › all alternatives render, respond to events and settle at HD and 4K (36.6s)
+  ✓  2 benchmarks/tests/rendering.spec.ts:82:5 › fallbacks, context loss and reduced motion (1.5s)
+
+  2 passed (41.3s)

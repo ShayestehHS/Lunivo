@@ -1,0 +1,146 @@
+{
+  "chrome": "149.0.7827.55",
+  "modes": {
+    "native": {
+      "saved": "5114f22a0f9afdcf1298d4ccff8427eeaf8d8681c966eb0fc5f7b0d8fc04cd34",
+      "collectionSaves": [
+        {
+          "hash": "1903e0d03deb7576d018b1f48a7637d77892662aff6cb9541d266ded477e5da1",
+          "collection": "Saved collection",
+          "saved": true
+        },
+        {
+          "hash": "7386188861c4618912f133e35354ffdc84fc17bcf16516d6aa23034f886fb912",
+          "collection": "Added collection",
+          "saved": false
+        }
+      ],
+      "injectedOrphanRecovery": false,
+      "imports": 100,
+      "checks": [
+        "dedup",
+        "second-tab save and collection add before LRU recheck",
+        "promotion before deletion",
+        "LRU",
+        "quota pause",
+        "injected quota",
+        "injected cancellation",
+        "second-tab recovery during imports"
+      ]
+    },
+    "wrapper": {
+      "saved": "5114f22a0f9afdcf1298d4ccff8427eeaf8d8681c966eb0fc5f7b0d8fc04cd34",
+      "collectionSaves": [
+        {
+          "hash": "1903e0d03deb7576d018b1f48a7637d77892662aff6cb9541d266ded477e5da1",
+          "collection": "Saved collection",
+          "saved": true
+        },
+        {
+          "hash": "7386188861c4618912f133e35354ffdc84fc17bcf16516d6aa23034f886fb912",
+          "collection": "Added collection",
+          "saved": false
+        }
+      ],
+      "injectedOrphanRecovery": false,
+      "imports": 100,
+      "checks": [
+        "dedup",
+        "second-tab save and collection add before LRU recheck",
+        "promotion before deletion",
+        "LRU",
+        "quota pause",
+        "injected quota",
+        "injected cancellation",
+        "second-tab recovery during imports"
+      ]
+    },
+    "opfs": {
+      "saved": "5114f22a0f9afdcf1298d4ccff8427eeaf8d8681c966eb0fc5f7b0d8fc04cd34",
+      "collectionSaves": [
+        {
+          "hash": "1903e0d03deb7576d018b1f48a7637d77892662aff6cb9541d266ded477e5da1",
+          "collection": "Saved collection",
+          "saved": true
+        },
+        {
+          "hash": "7386188861c4618912f133e35354ffdc84fc17bcf16516d6aa23034f886fb912",
+          "collection": "Added collection",
+          "saved": false
+        }
+      ],
+      "injectedOrphanRecovery": true,
+      "imports": 100,
+      "checks": [
+        "dedup",
+        "second-tab save and collection add before LRU recheck",
+        "promotion before deletion",
+        "LRU",
+        "quota pause",
+        "injected quota",
+        "injected cancellation",
+        "second-tab recovery during imports"
+      ]
+    },
+    "cache": {
+      "saved": "5114f22a0f9afdcf1298d4ccff8427eeaf8d8681c966eb0fc5f7b0d8fc04cd34",
+      "collectionSaves": [
+        {
+          "hash": "1903e0d03deb7576d018b1f48a7637d77892662aff6cb9541d266ded477e5da1",
+          "collection": "Saved collection",
+          "saved": true
+        },
+        {
+          "hash": "7386188861c4618912f133e35354ffdc84fc17bcf16516d6aa23034f886fb912",
+          "collection": "Added collection",
+          "saved": false
+        }
+      ],
+      "injectedOrphanRecovery": true,
+      "imports": 100,
+      "checks": [
+        "dedup",
+        "second-tab save and collection add before LRU recheck",
+        "promotion before deletion",
+        "LRU",
+        "quota pause",
+        "injected quota",
+        "injected cancellation",
+        "second-tab recovery during imports"
+      ]
+    }
+  },
+  "offlineRestart": true,
+  "image": {
+    "formats": {
+      "image/jpeg": {
+        "actual": "image/jpeg",
+        "bytes": 5296,
+        "width": 320,
+        "height": 180
+      },
+      "image/webp": {
+        "actual": "image/webp",
+        "bytes": 3196,
+        "width": 320,
+        "height": 180
+      },
+      "image/avif": {
+        "actual": "image/png",
+        "bytes": 20459,
+        "width": 320,
+        "height": 180
+      }
+    },
+    "estimate": {
+      "quota": 10787343437,
+      "usage": 49925197,
+      "usageDetails": {
+        "caches": 11951872,
+        "fileSystem": 11923568,
+        "indexedDB": 26049757
+      }
+    },
+    "persist": false
+  }
+}

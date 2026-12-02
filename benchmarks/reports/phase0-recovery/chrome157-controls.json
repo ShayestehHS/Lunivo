@@ -1,0 +1,12 @@
+[
+  {
+    "name": "stock",
+    "status": "opened",
+    "title": "New Tab"
+  },
+  {
+    "name": "minimal",
+    "status": "opened",
+    "title": "Minimal new tab"
+  }
+]

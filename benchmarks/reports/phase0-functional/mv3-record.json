@@ -1,0 +1,592 @@
+{
+  "offline new tab renders locally with its MV3 worker stopped": {
+    "browser": "Chrome/149.0.7827.55",
+    "requests": [
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js"
+    ],
+    "network": {
+      "online": false,
+      "grants": {
+        "origins": [],
+        "permissions": [
+          "storage",
+          "newTabPageOverride"
+        ]
+      },
+      "resources": []
+    },
+    "runningBeforeStop": [
+      "8F0C839FF6A04485964152F73D40EB67"
+    ],
+    "workerTargets": [],
+    "startup": [
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 0
+      }
+    ]
+  },
+  "two tabs merge disjoint drafts, reject same-field conflict and cancel to the latest shared commit": {
+    "requests": [
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/fixture.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/queue.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html?startup=async",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/editor.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/editor.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/preview.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/preview.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html?startup=async",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js"
+    ],
+    "left": [
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 0
+      },
+      {
+        "event": "editor:opened",
+        "revision": 0
+      },
+      {
+        "event": "dashboard:render",
+        "path": "apply",
+        "revision": 1
+      },
+      {
+        "event": "editor:committed",
+        "fields": [
+          "title"
+        ],
+        "revision": 1
+      },
+      {
+        "event": "snapshot:changed"
+      },
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 2
+      },
+      {
+        "event": "editor:opened",
+        "revision": 2
+      },
+      {
+        "event": "dashboard:render",
+        "path": "apply",
+        "revision": 3
+      },
+      {
+        "event": "editor:committed",
+        "fields": [
+          "title"
+        ],
+        "revision": 3
+      }
+    ],
+    "right": [
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 0
+      },
+      {
+        "event": "editor:opened",
+        "revision": 0
+      },
+      {
+        "event": "snapshot:changed"
+      },
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 1
+      },
+      {
+        "event": "dashboard:render",
+        "path": "apply",
+        "revision": 2
+      },
+      {
+        "event": "editor:committed",
+        "fields": [
+          "theme"
+        ],
+        "revision": 2
+      },
+      {
+        "event": "editor:opened",
+        "revision": 2
+      },
+      {
+        "event": "snapshot:changed"
+      },
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 3
+      },
+      {
+        "event": "editor:conflict",
+        "fields": [
+          "title"
+        ],
+        "revision": 3
+      },
+      {
+        "event": "editor:cancelled",
+        "revision": 3
+      },
+      {
+        "event": "editor:opened",
+        "revision": 3
+      }
+    ],
+    "async": [
+      {
+        "event": "async:read",
+        "config": 0,
+        "metadata": 0
+      },
+      {
+        "event": "dashboard:render",
+        "path": "async",
+        "revision": 0
+      },
+      {
+        "event": "async:changed",
+        "config": 1,
+        "metadata": 1
+      },
+      {
+        "event": "dashboard:render",
+        "path": "async",
+        "revision": 1
+      },
+      {
+        "event": "async:changed",
+        "config": 2,
+        "metadata": 2
+      },
+      {
+        "event": "dashboard:render",
+        "path": "async",
+        "revision": 2
+      },
+      {
+        "event": "async:changed",
+        "config": 3,
+        "metadata": 3
+      },
+      {
+        "event": "dashboard:render",
+        "path": "async",
+        "revision": 3
+      }
+    ],
+    "newTab": [
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 3
+      }
+    ],
+    "asyncReload": [
+      {
+        "event": "async:read",
+        "config": 3,
+        "metadata": 3
+      },
+      {
+        "event": "dashboard:render",
+        "path": "async",
+        "revision": 3
+      }
+    ]
+  },
+  "a rejected async mirror does not fail or undo canonical Apply": {
+    "editor": [
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 0
+      },
+      {
+        "event": "editor:opened",
+        "revision": 0
+      },
+      {
+        "event": "dashboard:render",
+        "path": "apply",
+        "revision": 1
+      },
+      {
+        "event": "editor:committed",
+        "fields": [
+          "title"
+        ],
+        "revision": 1
+      },
+      {
+        "event": "async:mirror-failed",
+        "revision": 1,
+        "error": "Injected mirror rejection"
+      }
+    ],
+    "observer": [
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 0
+      },
+      {
+        "event": "snapshot:changed"
+      },
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 1
+      }
+    ],
+    "offlineRestart": [
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 1
+      }
+    ],
+    "asyncRestart": [
+      {
+        "event": "async:read",
+        "config": 0,
+        "metadata": 0
+      },
+      {
+        "event": "dashboard:render",
+        "path": "async",
+        "revision": 0
+      }
+    ]
+  },
+  "native deny and revoke fall back, imported widget waits for consent, and CSP blocks executable imports": {
+    "requests": [
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/fixture.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/queue.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/provider.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/fixture.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js",
+      "http://127.0.0.1:37023/widget",
+      "http://127.0.0.1:37023/remote.js"
+    ],
+    "loopback": [
+      "/widget"
+    ],
+    "csp": {
+      "violations": [
+        {
+          "directive": "script-src",
+          "blocked": "eval"
+        },
+        {
+          "directive": "script-src",
+          "blocked": "eval"
+        },
+        {
+          "directive": "script-src-elem",
+          "blocked": "http://127.0.0.1:37023/remote.js"
+        }
+      ],
+      "evalError": "EvalError",
+      "scriptResult": "blocked",
+      "ran": false
+    },
+    "events": [
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 0
+      },
+      {
+        "event": "provider:opened"
+      },
+      {
+        "event": "provider:imported",
+        "widgetRequested": true
+      },
+      {
+        "event": "bookmarks:fallback",
+        "state": "Bookmarks denied"
+      },
+      {
+        "event": "bookmarks:granted",
+        "count": 0
+      },
+      {
+        "event": "bookmarks:granted",
+        "count": 1
+      },
+      {
+        "event": "bookmarks:fallback",
+        "state": "Bookmarks revoked"
+      },
+      {
+        "event": "host:denied",
+        "kind": "widget"
+      },
+      {
+        "event": "provider:connected",
+        "kind": "widget"
+      },
+      {
+        "event": "provider:imported",
+        "widgetRequested": true
+      },
+      {
+        "event": "host:revoked"
+      }
+    ]
+  },
+  "a partial worker download survives forced stop and browser restart without duplicate job or asset": {
+    "requests": [
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/fixture.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/queue.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/provider.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/fixture.js",
+      "http://127.0.0.1:36307/catalog",
+      "http://127.0.0.1:36307/asset",
+      "http://127.0.0.1:36307/asset",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/provider.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/fixture.js",
+      "http://127.0.0.1:36307/asset",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/index.html",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.css",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/tab.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/provider.js",
+      "chrome-extension://mabhpdjjjdpnkicofpljbkhgbikdcpbm/fixture.js"
+    ],
+    "loopback": [
+      "/catalog",
+      "/asset",
+      "/asset",
+      "/asset"
+    ],
+    "transfers": [
+      "chunk:1",
+      "aborted:1",
+      "chunk:2",
+      "aborted:2",
+      "chunk:3",
+      "ended:3"
+    ],
+    "lifecycle": [
+      {
+        "event": "worker:partial",
+        "targets": [
+          "8E96E5AE94CDFE334752D5CA9B6DBFB2"
+        ],
+        "ack": {
+          "event": "save:ack",
+          "action": "save",
+          "state": "pending",
+          "incarnation": "d48dc766-8671-4924-964b-cccd25fe5298"
+        },
+        "jobs": [
+          {
+            "state": "pending",
+            "attempts": 1
+          }
+        ]
+      },
+      {
+        "event": "worker:stopped",
+        "targets": [],
+        "jobs": [
+          {
+            "state": "pending",
+            "attempts": 1
+          }
+        ]
+      },
+      {
+        "event": "worker:resumed",
+        "targets": [
+          "8E96E5AE94CDFE334752D5CA9B6DBFB2"
+        ],
+        "jobs": [
+          {
+            "state": "pending",
+            "attempts": 2
+          }
+        ],
+        "tab": [
+          {
+            "event": "dashboard:render",
+            "path": "snapshot",
+            "revision": 0
+          },
+          {
+            "event": "provider:opened"
+          },
+          {
+            "event": "provider:imported",
+            "widgetRequested": true
+          },
+          {
+            "event": "provider:connected",
+            "kind": "browse"
+          },
+          {
+            "event": "save:ack",
+            "action": "save",
+            "state": "pending",
+            "incarnation": "d48dc766-8671-4924-964b-cccd25fe5298"
+          },
+          {
+            "event": "save:ack",
+            "action": "resume",
+            "state": "pending",
+            "incarnation": "1886b7f5-c400-49e6-87ac-4dff5d2f3f87"
+          },
+          {
+            "event": "save:ack",
+            "action": "resume",
+            "state": "pending",
+            "incarnation": "1886b7f5-c400-49e6-87ac-4dff5d2f3f87"
+          }
+        ]
+      },
+      {
+        "event": "browser:reopened-pending",
+        "jobs": [
+          {
+            "state": "pending",
+            "attempts": 2
+          }
+        ],
+        "hostGrant": true
+      },
+      {
+        "event": "browser:recovered",
+        "jobs": [
+          {
+            "state": "complete",
+            "attempts": 3,
+            "bytes": "T5 synthetic bytes"
+          }
+        ],
+        "tab": [
+          {
+            "event": "dashboard:render",
+            "path": "snapshot",
+            "revision": 0
+          },
+          {
+            "event": "provider:opened"
+          },
+          {
+            "event": "save:ack",
+            "action": "resume",
+            "state": "pending",
+            "incarnation": "27f97b53-de0e-4bc3-a236-1deb68c66446"
+          }
+        ]
+      },
+      {
+        "event": "browser:reopened-completed",
+        "jobs": [
+          {
+            "state": "complete",
+            "attempts": 3,
+            "bytes": "T5 synthetic bytes"
+          }
+        ],
+        "tab": [
+          {
+            "event": "dashboard:render",
+            "path": "snapshot",
+            "revision": 0
+          },
+          {
+            "event": "provider:opened"
+          },
+          {
+            "event": "save:ack",
+            "action": "resume",
+            "state": "complete",
+            "incarnation": "4646f871-686c-40fa-94dc-7fd4febb6733"
+          }
+        ]
+      }
+    ]
+  },
+  "worker rejects a chunked body over the byte limit without storing an asset or retrying": {
+    "loopback": [
+      "/catalog",
+      "/asset"
+    ],
+    "jobs": [
+      {
+        "state": "failed",
+        "attempts": 1,
+        "error": "Asset exceeds 1024 bytes"
+      }
+    ],
+    "events": [
+      {
+        "event": "dashboard:render",
+        "path": "snapshot",
+        "revision": 0
+      },
+      {
+        "event": "provider:opened"
+      },
+      {
+        "event": "provider:imported",
+        "widgetRequested": true
+      },
+      {
+        "event": "provider:connected",
+        "kind": "browse"
+      },
+      {
+        "event": "save:ack",
+        "action": "save",
+        "state": "pending",
+        "incarnation": "9d48131e-eece-4a3e-b8f1-1862e25374bb"
+      },
+      {
+        "event": "save:ack",
+        "action": "resume",
+        "state": "failed",
+        "incarnation": "9d48131e-eece-4a3e-b8f1-1862e25374bb"
+      }
+    ]
+  }
+}

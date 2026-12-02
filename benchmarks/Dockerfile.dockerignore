@@ -1,0 +1,13 @@
+**
+!benchmarks/
+!benchmarks/package.json
+!benchmarks/package-lock.json
+!benchmarks/budgets.json
+!benchmarks/harness/
+!benchmarks/harness/*.mjs
+!benchmarks/harness/seccomp.json
+!benchmarks/fixtures/
+!benchmarks/fixtures/minimal/
+!benchmarks/fixtures/minimal/**
+!benchmarks/fixtures/known-event/
+!benchmarks/fixtures/known-event/**

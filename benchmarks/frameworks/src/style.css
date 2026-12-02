@@ -1,0 +1,14 @@
+:root { font-family: system-ui, sans-serif; color: #172a26; background: #dce8df; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #dce8df url('./wallpaper.svg') center / cover fixed; }
+main { width: min(52rem, calc(100% - 2rem)); margin: 0 auto; padding: 12vh 0 2rem; }
+header { display: flex; justify-content: space-between; align-items: start; }
+h1 { margin: 0; font-size: clamp(3rem, 9vw, 6rem); font-weight: 400; }
+p { margin: .5rem 0 2rem; }
+nav { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: .75rem; }
+a, button, select { font: inherit; }
+a { color: inherit; background: #fff; padding: 1rem; text-decoration: none; border: 1px solid #718a7a; }
+button { cursor: pointer; padding: .6rem 1rem; }
+:focus-visible { outline: 3px solid #a95019; outline-offset: 3px; }
+dialog { border: 1px solid #718a7a; padding: 1.5rem; } dialog form div { margin-top: 1.5rem; }
+:root[data-theme='dark'] { color: #f2f7f2; background: #172a26; } :root[data-theme='dark'] body { background: #172a26; } :root[data-theme='dark'] a { background: #283e36; }

@@ -1,0 +1,30 @@
+18220 lit/assets/lit-BLUEC_Zh.js
+  954 lit/assets/lit-MLQZ6XTQ.css
+  812 lit/assets/settings-DpH6u1gs.js
+  283 lit/assets/wallpaper-C43Hnn-H.svg
+20269 total
+15614 preact/assets/preact-BCaN6iO-.js
+  954 preact/assets/preact-MLQZ6XTQ.css
+  812 preact/assets/settings-DpH6u1gs.js
+  283 preact/assets/wallpaper-C43Hnn-H.svg
+17663 total
+195498 react/assets/react-DFRmwnEl.js
+   954 react/assets/react-MLQZ6XTQ.css
+   812 react/assets/settings-DpH6u1gs.js
+   283 react/assets/wallpaper-C43Hnn-H.svg
+197547 total
+  812 solid/assets/settings-DpH6u1gs.js
+11934 solid/assets/solid-CSx0zEsH.js
+  954 solid/assets/solid-MLQZ6XTQ.css
+  283 solid/assets/wallpaper-C43Hnn-H.svg
+13983 total
+ 812 svelte/assets/settings-DpH6u1gs.js
+6886 svelte/assets/svelte-BbyVL4zd.js
+ 954 svelte/assets/svelte-MLQZ6XTQ.css
+ 283 svelte/assets/wallpaper-C43Hnn-H.svg
+8935 total
+ 812 vanilla/assets/settings-DpH6u1gs.js
+3007 vanilla/assets/vanilla-DhI5eS2D.js
+ 954 vanilla/assets/vanilla-MLQZ6XTQ.css
+ 283 vanilla/assets/wallpaper-C43Hnn-H.svg
+5056 total

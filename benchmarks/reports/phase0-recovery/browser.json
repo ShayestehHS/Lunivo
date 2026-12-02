@@ -1,0 +1,11 @@
+{
+  "checkedChrome": "157.0.8103.78",
+  "executableSha256": "f60cb86024464df9740504a1584b605c2b3cf107625ff11e1da22c875c1627e8",
+  "archiveHash": null,
+  "benchmarkPin": "158.0.8127.88",
+  "classification": "host smoke only",
+  "namespaceSandbox": true,
+  "seccompBpf": true,
+  "dockerRunning": 46,
+  "dockerStorageAvailableBytes": 40734081024
+}

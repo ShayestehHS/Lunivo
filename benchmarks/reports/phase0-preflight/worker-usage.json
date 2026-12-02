@@ -1,0 +1,154 @@
+{
+  "dispatches": [
+    {
+      "dispatch": "T1",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "turns": 43,
+      "inputTokens": 208318,
+      "outputTokens": 32469,
+      "cacheReadTokens": 5027584,
+      "totalTokens": 5268371,
+      "estimatedUSD": 0.08734214
+    },
+    {
+      "dispatch": "T2",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "turns": 13,
+      "inputTokens": 72035,
+      "outputTokens": 6170,
+      "cacheReadTokens": 568320,
+      "totalTokens": 646525,
+      "estimatedUSD": 0.015971700000000002
+    },
+    {
+      "dispatch": "T3",
+      "models": [
+        "gpt-6.1-terra"
+      ],
+      "turns": 17,
+      "inputTokens": 45247,
+      "outputTokens": 3600,
+      "cacheReadTokens": 528128,
+      "totalTokens": 576975,
+      "estimatedUSD": 0.08965340000000001
+    },
+    {
+      "dispatch": "T3b",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "turns": 28,
+      "inputTokens": 112679,
+      "outputTokens": 36496,
+      "cacheReadTokens": 1958400,
+      "totalTokens": 2107575,
+      "estimatedUSD": 0.7861580000000002
+    },
+    {
+      "dispatch": "T3c",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "turns": 32,
+      "inputTokens": 146974,
+      "outputTokens": 30176,
+      "cacheReadTokens": 2901760,
+      "totalTokens": 3078910,
+      "estimatedUSD": 0.8858840000000002
+    },
+    {
+      "dispatch": "T4",
+      "models": [
+        "gpt-6.1-terra"
+      ],
+      "turns": 22,
+      "inputTokens": 82074,
+      "outputTokens": 11198,
+      "cacheReadTokens": 760192,
+      "totalTokens": 853464,
+      "estimatedUSD": 0.17607360000000002
+    },
+    {
+      "dispatch": "T5",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "turns": 60,
+      "inputTokens": 134153,
+      "outputTokens": 29818,
+      "cacheReadTokens": 5036544,
+      "totalTokens": 5200515,
+      "estimatedUSD": 1.0701404
+    },
+    {
+      "dispatch": "T6",
+      "models": [
+        "gpt-6.1-terra"
+      ],
+      "turns": 49,
+      "inputTokens": 109475,
+      "outputTokens": 14855,
+      "cacheReadTokens": 3335680,
+      "totalTokens": 3460010,
+      "estimatedUSD": 0.35053400000000007
+    },
+    {
+      "dispatch": "T7",
+      "models": [
+        "gpt-6.1-terra"
+      ],
+      "turns": 23,
+      "inputTokens": 74272,
+      "outputTokens": 9587,
+      "cacheReadTokens": 922880,
+      "totalTokens": 1006739,
+      "estimatedUSD": 0.168351
+    },
+    {
+      "dispatch": "review",
+      "models": [
+        "gpt-6.2-astra"
+      ],
+      "turns": 11,
+      "inputTokens": 81689,
+      "outputTokens": 4427,
+      "cacheReadTokens": 571136,
+      "totalTokens": 657252,
+      "estimatedUSD": 1.0590463999999997
+    },
+    {
+      "dispatch": "fix",
+      "models": [
+        "gpt-6.2-sol"
+      ],
+      "turns": 18,
+      "inputTokens": 85581,
+      "outputTokens": 7709,
+      "cacheReadTokens": 1081344,
+      "totalTokens": 1174634,
+      "estimatedUSD": 0.3563864
+    },
+    {
+      "dispatch": "fix-review",
+      "models": [
+        "gpt-6.2-astra"
+      ],
+      "turns": 6,
+      "inputTokens": 33866,
+      "outputTokens": 1471,
+      "cacheReadTokens": 122368,
+      "totalTokens": 157705,
+      "estimatedUSD": 0.3787152
+    }
+  ],
+  "count": 12,
+  "estimatedUSD": 5.42425624,
+  "inputTokens": 1186363,
+  "outputTokens": 187976,
+  "cacheReadTokens": 22814336,
+  "scope": "child responses captured by runtime events only; interrupted T3b may be incomplete; controller usage not attributed; not billed cost"
+}

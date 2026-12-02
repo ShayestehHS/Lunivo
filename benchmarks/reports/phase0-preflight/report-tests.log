@@ -1,0 +1,10 @@
+✔ failed trials survive the JSON to Markdown conversion alongside successful trials (1.972042ms)
+✔ built-in controls count FCP observations without requiring a dashboard marker (0.379495ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 2
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.538243

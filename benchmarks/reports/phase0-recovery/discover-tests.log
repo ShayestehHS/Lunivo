@@ -1,0 +1,16 @@
+✔ unauthorized providers are never queried, and unsupported options are not misrepresented (2.741654ms)
+✔ safe, licensed, large images only; pagination, local aspect, recommendation, color, and preview bounds (1.543381ms)
+✔ rate limits do not call the provider again before Retry-After; another authorized provider still works (0.618352ms)
+✔ save is explicit, bounded and content-deduplicated; rights survive alongside persisted bytes (20.42378ms)
+✔ real adapter contracts do not equate license indexes with verified rights or automatic SFW (3.835178ms)
+✔ Openverse uses current Commons rights and blocks changed file bytes (3.326362ms)
+✔ revoking a source prevents metadata, previews and original requests (0.740482ms)
+✔ local recommendation is observable, and does not transmit preferences or weaken 4K minima (0.456899ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 181.382135

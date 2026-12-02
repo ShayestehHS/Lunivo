@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "fixtureOnly": true,
+  "assets": [
+    {
+      "provider": "Wikimedia Commons",
+      "title": "Panorama of Sydney from Lavender Bay (1875)",
+      "description": "Panorama of Port Jackson, Sydney, 1875, combined from multiple photographs; State Library of New South Wales record nM7PwLVY.",
+      "author": "Bernard Otto Holtermann (1838-1885) and Charles Bayliss (1850-1897)",
+      "source": "State Library of New South Wales, record nM7PwLVY",
+      "sourceUrl": "https://collection.sl.nsw.gov.au/record/nM7PwLVY",
+      "descriptionPageUrl": "https://commons.wikimedia.org/wiki/File:Panorama_of_Sydney_from_Lavender_Bay_(1875).jpg",
+      "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/e/e3/Panorama_of_Sydney_from_Lavender_Bay_%281875%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+      "license": {
+        "name": "Public domain",
+        "version": null,
+        "spdxId": null,
+        "commonsTemplate": "pd",
+        "licenseUrl": null,
+        "attributionRequired": false
+      },
+      "checkedAt": "2026-12-01",
+      "bytesIncluded": false,
+      "notes": "Metadata-only API record; image bytes were not fetched. Commons file page identifies the public-domain status; preserve provenance in offline metadata regardless. Verify applicable non-copyright rights separately."
+    },
+    {
+      "provider": "Cleveland Museum of Art",
+      "title": "Virgin and Child in a Landscape",
+      "author": "Jan Gossaert and an anonymous Flemish landscape painter",
+      "source": "Cleveland Museum of Art, accession 1972.47",
+      "descriptionPageUrl": "https://clevelandart.org/art/1972.47",
+      "originalUrl": "https://openaccess-cdn.clevelandart.org/1972.47/1972.47_full.tif",
+      "testedVariantUrl": "https://openaccess-cdn.clevelandart.org/1972.47/1972.47_print.jpg",
+      "testedVariantSha256": "5c55edbbe6038ceeee5fe443a33f8e0978259bfedebb427b6757065be470a3f9",
+      "license": {
+        "name": "CC0",
+        "version": "1.0",
+        "spdxId": "CC0-1.0",
+        "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+        "attributionRequired": false
+      },
+      "checkedAt": "2026-12-01",
+      "bytesIncluded": false,
+      "notes": "Public API returned share_license_status=CC0. The print JPEG decoded successfully; the full TIFF was not fetched."
+    }
+  ]
+}

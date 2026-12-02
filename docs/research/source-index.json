@@ -1,0 +1,322 @@
+{
+  "retrieved_on": "2026-12-01",
+  "sources": [
+    {
+      "id": "nighttab-readme",
+      "project": "nightTab",
+      "url": "https://github.com/zombieFox/nightTab/blob/4f66b871369d266982f16ec4847d8219d6da6b9b/readme.md",
+      "revision": "4f66b871369d266982f16ec4847d8219d6da6b9b",
+      "claim": "Project purpose, available feature and media documentation, build commands, and example setup fixtures.",
+      "scope": "Official repository README; not a runtime or performance test."
+    },
+    {
+      "id": "nighttab-manifest",
+      "project": "nightTab",
+      "url": "https://github.com/zombieFox/nightTab/blob/4f66b871369d266982f16ec4847d8219d6da6b9b/src/manifest.json",
+      "revision": "4f66b871369d266982f16ec4847d8219d6da6b9b",
+      "claim": "MV3 new-tab override, manifest version, and declared permissions (none).",
+      "scope": "Chromium manifest source."
+    },
+    {
+      "id": "nighttab-package",
+      "project": "nightTab",
+      "url": "https://github.com/zombieFox/nightTab/blob/4f66b871369d266982f16ec4847d8219d6da6b9b/package.json",
+      "revision": "4f66b871369d266982f16ec4847d8219d6da6b9b",
+      "claim": "Build scripts, declared development dependencies, and GPL-3 package declaration.",
+      "scope": "Package manifest; dependency declarations are not shipped-byte evidence."
+    },
+    {
+      "id": "nighttab-entry",
+      "project": "nightTab",
+      "url": "https://github.com/zombieFox/nightTab/blob/4f66b871369d266982f16ec4847d8219d6da6b9b/src/index.js",
+      "revision": "4f66b871369d266982f16ec4847d8219d6da6b9b",
+      "claim": "Startup calls initializing data, theme, layout, toolbar, header, groups, bookmarks, page lock, and keyboard modules.",
+      "scope": "Entry-point imports and initialization calls."
+    },
+    {
+      "id": "nighttab-webpack",
+      "project": "nightTab",
+      "url": "https://github.com/zombieFox/nightTab/blob/4f66b871369d266982f16ec4847d8219d6da6b9b/webpack.common.js",
+      "revision": "4f66b871369d266982f16ec4847d8219d6da6b9b",
+      "claim": "Webpack entry and copied manifest/locales/assets; production output construction.",
+      "scope": "Build configuration; no built archive byte inspection."
+    },
+    {
+      "id": "nighttab-data",
+      "project": "nightTab",
+      "url": "https://github.com/zombieFox/nightTab/blob/4f66b871369d266982f16ec4847d8219d6da6b9b/src/component/data/index.js",
+      "revision": "4f66b871369d266982f16ec4847d8219d6da6b9b",
+      "claim": "LocalStorage persistence and user-triggered import/export/restore behavior.",
+      "scope": "Data module source."
+    },
+    {
+      "id": "nighttab-background-doc",
+      "project": "nightTab",
+      "url": "https://github.com/zombieFox/nightTab/wiki/Setting-a-background-video-or-image",
+      "revision": null,
+      "retrieved_on": "2026-12-01",
+      "claim": "Official background image/video customization guidance.",
+      "scope": "Official wiki; mutable page, retrieval date pinned instead of Git revision."
+    },
+    {
+      "id": "bonjourr-readme",
+      "project": "Bonjourr",
+      "url": "https://github.com/victrme/Bonjourr/blob/6f634bd9ade537e7245e460f056f173e94513dee/README.md",
+      "revision": "6f634bd9ade537e7245e460f056f173e94513dee",
+      "claim": "Project surface, advertised features, TypeScript/CSS stack, build and local-run instructions.",
+      "scope": "Official README; descriptive claims are not performance evidence."
+    },
+    {
+      "id": "bonjourr-manifest",
+      "project": "Bonjourr",
+      "url": "https://github.com/victrme/Bonjourr/blob/6f634bd9ade537e7245e460f056f173e94513dee/src/manifests/chrome.json",
+      "revision": "6f634bd9ade537e7245e460f056f173e94513dee",
+      "claim": "MV3 new-tab override; storage required and bookmarks/topSites/search optional permissions.",
+      "scope": "Chromium manifest source."
+    },
+    {
+      "id": "bonjourr-deno",
+      "project": "Bonjourr",
+      "url": "https://github.com/victrme/Bonjourr/blob/6f634bd9ade537e7245e460f056f173e94513dee/deno.json",
+      "revision": "6f634bd9ade537e7245e460f056f173e94513dee",
+      "claim": "Tasks and declared import map, including build/test tools and npm/JSR modules.",
+      "scope": "Deno configuration; declarations do not establish inclusion in extension output."
+    },
+    {
+      "id": "bonjourr-lock",
+      "project": "Bonjourr",
+      "url": "https://github.com/victrme/Bonjourr/blob/6f634bd9ade537e7245e460f056f173e94513dee/deno.lock",
+      "revision": "6f634bd9ade537e7245e460f056f173e94513dee",
+      "claim": "Resolved Deno/JSR/npm package versions and integrity records.",
+      "scope": "Lockfile includes tooling and test graph; not a shipped-byte inventory."
+    },
+    {
+      "id": "bonjourr-local-backgrounds",
+      "project": "Bonjourr",
+      "url": "https://github.com/victrme/Bonjourr/blob/6f634bd9ade537e7245e460f056f173e94513dee/src/scripts/features/backgrounds/local.ts",
+      "revision": "6f634bd9ade537e7245e460f056f173e94513dee",
+      "claim": "Local background upload, compression, image/video settings, selection and removal; file data is cached and metadata persisted.",
+      "scope": "Local-background implementation."
+    },
+    {
+      "id": "bonjourr-cache",
+      "project": "Bonjourr",
+      "url": "https://github.com/victrme/Bonjourr/blob/6f634bd9ade537e7245e460f056f173e94513dee/src/scripts/shared/cache.ts",
+      "revision": "6f634bd9ade537e7245e460f056f173e94513dee",
+      "claim": "CacheStorage by default and IndexedDB fallback for Safari extension storage.",
+      "scope": "Cache adapter source."
+    },
+    {
+      "id": "bonjourr-changelog",
+      "project": "Bonjourr",
+      "url": "https://github.com/victrme/Bonjourr/blob/6f634bd9ade537e7245e460f056f173e94513dee/CHANGELOG.md",
+      "revision": "6f634bd9ade537e7245e460f056f173e94513dee",
+      "claim": "Release-noted interactions, bugs/limits, background rotation, local-file support, storage migration, and fixes.",
+      "scope": "Official changelog; issue numbers are linked in the source."
+    },
+    {
+      "id": "bonjourr-license",
+      "project": "Bonjourr",
+      "url": "https://github.com/victrme/Bonjourr/blob/6f634bd9ade537e7245e460f056f173e94513dee/LICENSE.md",
+      "revision": "6f634bd9ade537e7245e460f056f173e94513dee",
+      "claim": "Repository license text.",
+      "scope": "Repository license; bundled assets/dependencies retain their own license terms."
+    },
+    {
+      "id": "glass-readme",
+      "project": "glass-reflection-android",
+      "url": "https://github.com/rit3zh/glass-reflection-android/blob/e0eeeedb1cd0d2767265d65e5ef8174eb8c93f01/README.md",
+      "revision": "e0eeeedb1cd0d2767265d65e5ef8174eb8c93f01",
+      "claim": "Android-only module and development-build requirement; API knobs; carousel swipe/drag behavior; stack.",
+      "scope": "Official README; no browser implementation claim."
+    },
+    {
+      "id": "glass-package",
+      "project": "glass-reflection-android",
+      "url": "https://github.com/rit3zh/glass-reflection-android/blob/e0eeeedb1cd0d2767265d65e5ef8174eb8c93f01/package.json",
+      "revision": "e0eeeedb1cd0d2767265d65e5ef8174eb8c93f01",
+      "claim": "Declared runtime and development dependency sets and commands.",
+      "scope": "Package manifest; not a shipped-byte or application runtime inventory."
+    },
+    {
+      "id": "glass-lock",
+      "project": "glass-reflection-android",
+      "url": "https://github.com/rit3zh/glass-reflection-android/blob/e0eeeedb1cd0d2767265d65e5ef8174eb8c93f01/bun.lock",
+      "revision": "e0eeeedb1cd0d2767265d65e5ef8174eb8c93f01",
+      "claim": "Resolved dependency graph for Bun install.",
+      "scope": "Lockfile does not describe bytes loaded at runtime."
+    },
+    {
+      "id": "glass-license",
+      "project": "glass-reflection-android",
+      "url": "https://github.com/rit3zh/glass-reflection-android/blob/e0eeeedb1cd0d2767265d65e5ef8174eb8c93f01/LICENSE",
+      "revision": "e0eeeedb1cd0d2767265d65e5ef8174eb8c93f01",
+      "claim": "Root license text and named copyright holder.",
+      "scope": "This file alone does not establish licensing of every third-party or media asset."
+    },
+    {
+      "id": "glass-tree",
+      "project": "glass-reflection-android",
+      "url": "https://api.github.com/repos/rit3zh/glass-reflection-android/git/trees/e0eeeedb1cd0d2767265d65e5ef8174eb8c93f01?recursive=1",
+      "revision": "e0eeeedb1cd0d2767265d65e5ef8174eb8c93f01",
+      "claim": "Pinned repository file tree; no repository path named 1000017391.mp4 was present in the returned tree.",
+      "scope": "Presence/absence only; embedded GitHub user-attachment media is outside this tree."
+    },
+    {
+      "id": "tabliss-readme",
+      "project": "Tabliss",
+      "url": "https://github.com/joelshepherd/tabliss/blob/765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee/README.md",
+      "revision": "765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee",
+      "claim": "Project scope and build/local-development instructions.",
+      "scope": "Official README."
+    },
+    {
+      "id": "tabliss-package",
+      "project": "Tabliss",
+      "url": "https://github.com/joelshepherd/tabliss/blob/765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee/package.json",
+      "revision": "765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee",
+      "claim": "Runtime vs build/test dependency declarations, build targets/scripts, and GPL-3.0 declaration.",
+      "scope": "Manifest; dependency declarations do not establish shipped bytes."
+    },
+    {
+      "id": "tabliss-manifest",
+      "project": "Tabliss",
+      "url": "https://github.com/joelshepherd/tabliss/blob/765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee/target/chromium/manifest.json",
+      "revision": "765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee",
+      "claim": "MV3 new-tab override and storage permission.",
+      "scope": "Chromium manifest source."
+    },
+    {
+      "id": "tabliss-entry",
+      "project": "Tabliss",
+      "url": "https://github.com/joelshepherd/tabliss/blob/765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee/src/main.tsx",
+      "revision": "765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee",
+      "claim": "Startup rendering, production error handler, and web-only service worker registration.",
+      "scope": "Application entry point."
+    },
+    {
+      "id": "tabliss-changelog",
+      "project": "Tabliss",
+      "url": "https://github.com/joelshepherd/tabliss/blob/765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee/CHANGELOG.md",
+      "revision": "765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee",
+      "claim": "Release notes for widget movement/repetition, image rotation, storage, import/export, error UI, and documented fixes.",
+      "scope": "Official changelog."
+    },
+    {
+      "id": "tabliss-errors",
+      "project": "Tabliss",
+      "url": "https://github.com/joelshepherd/tabliss/blob/765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee/src/contexts/error.tsx",
+      "revision": "765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee",
+      "claim": "In-app error queue/provider used as evidence for an error reporting surface.",
+      "scope": "Error context implementation."
+    },
+    {
+      "id": "renewed-home",
+      "project": "Renewed Tab",
+      "url": "https://renewedtab.com/en/",
+      "revision": null,
+      "retrieved_on": "2026-12-01",
+      "claim": "Publisher-owned product page, browser storage/privacy statements, features and official source-code link.",
+      "scope": "Mutable official website, retrieval date pinned; resolves the former dead GitHub assumption to the publisher's GitLab project."
+    },
+    {
+      "id": "renewed-amO",
+      "project": "Renewed Tab",
+      "url": "https://addons.mozilla.org/en-US/firefox/addon/renewed-tab/",
+      "revision": null,
+      "retrieved_on": "2026-12-01",
+      "claim": "Publisher identity, version 1.27.0, listed features, permissions, and GPL-3.0-only listing.",
+      "scope": "Official Mozilla Add-ons listing; listing can change after retrieval."
+    },
+    {
+      "id": "renewed-package",
+      "project": "Renewed Tab",
+      "url": "https://gitlab.com/renewedtab/renewedtab/-/blob/4d9d034dd9217193a2fd2a540bbcb0cc7b877392/package.json",
+      "revision": "4d9d034dd9217193a2fd2a540bbcb0cc7b877392",
+      "claim": "Declared runtime/build/test dependencies, build scripts, and GPLv3+ package field.",
+      "scope": "Official source package manifest; dependencies are declarations, not shipped-byte evidence."
+    },
+    {
+      "id": "renewed-manifest",
+      "project": "Renewed Tab",
+      "url": "https://gitlab.com/renewedtab/renewedtab/-/blob/4d9d034dd9217193a2fd2a540bbcb0cc7b877392/src/webext/manifest.chrome.json",
+      "revision": "4d9d034dd9217193a2fd2a540bbcb0cc7b877392",
+      "claim": "Chrome MV3 new-tab override, required/optional permissions and optional host permission.",
+      "scope": "Official Chrome manifest source."
+    },
+    {
+      "id": "renewed-webpack",
+      "project": "Renewed Tab",
+      "url": "https://gitlab.com/renewedtab/renewedtab/-/blob/4d9d034dd9217193a2fd2a540bbcb0cc7b877392/webpack.config.js",
+      "revision": "4d9d034dd9217193a2fd2a540bbcb0cc7b877392",
+      "claim": "Webpack app entry, CSS/JS build, copied extension assets, named vendor chunks, generated widget metadata.",
+      "scope": "Build graph; no archive byte analysis."
+    },
+    {
+      "id": "renewed-entry",
+      "project": "Renewed Tab",
+      "url": "https://gitlab.com/renewedtab/renewedtab/-/blob/4d9d034dd9217193a2fd2a540bbcb0cc7b877392/src/app/index.tsx",
+      "revision": "4d9d034dd9217193a2fd2a540bbcb0cc7b877392",
+      "claim": "App startup initialization, rendered root, analytics/Sentry setup and cache pruning.",
+      "scope": "Official source application entry."
+    },
+    {
+      "id": "renewed-license",
+      "project": "Renewed Tab",
+      "url": "https://gitlab.com/renewedtab/renewedtab/-/blob/4d9d034dd9217193a2fd2a540bbcb0cc7b877392/LICENSE.md",
+      "revision": "4d9d034dd9217193a2fd2a540bbcb0cc7b877392",
+      "claim": "Repository license text.",
+      "scope": "Repository license; individual assets/dependencies may carry separate terms."
+    },
+    {
+      "id": "nighttab-bookmarks",
+      "project": "nightTab",
+      "url": "https://github.com/zombieFox/nightTab/blob/4f66b871369d266982f16ec4847d8219d6da6b9b/src/component/bookmark/index.js",
+      "revision": "4f66b871369d266982f16ec4847d8219d6da6b9b",
+      "claim": "Bookmark edit state, add/edit/move/remove operations, search rendering, and SortableJS use.",
+      "scope": "Bookmark component source; not an interaction usability test."
+    },
+    {
+      "id": "nighttab-lock",
+      "project": "nightTab",
+      "url": "https://github.com/zombieFox/nightTab/blob/4f66b871369d266982f16ec4847d8219d6da6b9b/package-lock.json",
+      "revision": "4f66b871369d266982f16ec4847d8219d6da6b9b",
+      "claim": "Resolved package graph; root package marks listed dependencies as development dependencies.",
+      "scope": "npm lockfile; resolves installed package versions but not production output contents."
+    },
+    {
+      "id": "tabliss-lock",
+      "project": "Tabliss",
+      "url": "https://github.com/joelshepherd/tabliss/blob/765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee/package-lock.json",
+      "revision": "765a3f0b10968ee6e3a9ddf5c5360960fb4bf0ee",
+      "claim": "Resolved package graph and root runtime/dev dependency sets.",
+      "scope": "npm lockfile; not a production bundle inventory."
+    },
+    {
+      "id": "renewed-readme",
+      "project": "Renewed Tab",
+      "url": "https://gitlab.com/renewedtab/renewedtab/-/blob/4d9d034dd9217193a2fd2a540bbcb0cc7b877392/README.md",
+      "revision": "4d9d034dd9217193a2fd2a540bbcb0cc7b877392",
+      "claim": "Officially states TypeScript/React app, app/server/webext boundaries, optional external API keys, and GPLv3-or-later.",
+      "scope": "Official repository README; not a runtime audit."
+    },
+    {
+      "id": "renewed-releases",
+      "project": "Renewed Tab",
+      "url": "https://gitlab.com/api/v4/projects/renewedtab%2Frenewedtab/releases",
+      "revision": null,
+      "retrieved_on": "2026-12-01",
+      "claim": "Published release notes; inspected current returned entries include storage/cache changes and bug fixes through 1.20.1.",
+      "scope": "Mutable release API response; does not establish that this is the current store version."
+    },
+    {
+      "id": "renewed-issues",
+      "project": "Renewed Tab",
+      "url": "https://gitlab.com/api/v4/projects/renewedtab%2Frenewedtab/issues?per_page=5&order_by=updated_at",
+      "revision": null,
+      "retrieved_on": "2026-12-01",
+      "claim": "Sample of five most recently updated public issues; includes iframe embedding/navigation and imported-layout bounds limitations.",
+      "scope": "Bounded issue sample, not a complete issue tracker audit."
+    }
+  ]
+}

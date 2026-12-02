@@ -1,0 +1,13 @@
+#0 building with "default" instance using docker driver
+
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 2.45kB done
+#1 DONE 0.0s
+
+#2 [context cft] load .dockerignore
+#2 transferring cft: 2B done
+#2 DONE 0.0s
+
+#3 [internal] load metadata for docker.io/library/node:24.11.1-bookworm-slim@sha256:44b49d6e2d23f6754fb084ef9d34ff14590343ad1ee168f8acf8f7bc9fccde2f
+#3 DONE 0.0s
+Check complete, no warnings found.

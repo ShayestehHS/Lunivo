@@ -1,0 +1,29 @@
+{
+  "version": "24.22.0",
+  "hosts": [
+    "api.openverse.org",
+    "commons.wikimedia.org",
+    "upload.wikimedia.org"
+  ],
+  "previewCount": 1,
+  "sourceSha1": "9c9268407dc3d35fad7e54e88e3893a5fe64da72",
+  "kind": "isolated provider fixture, not product backup",
+  "offline": true,
+  "hash": "e1cb589eb0ac4f3e091dd0b6e9a5f1cfa043081fef78f176c7938cd483fbdf01",
+  "width": 2430,
+  "height": 1620,
+  "credit": {
+    "title": "009 NZ Southern Alps mountain landscape in New Zealand seen from Gillespies Beach, West Coast - sunset light.jpg",
+    "author": "Marek Ślusarczyk ( Tupungato ) Photo portfolio",
+    "source": "https://commons.wikimedia.org/wiki/File:009_NZ_Southern_Alps_mountain_landscape_in_New_Zealand_seen_from_Gillespies_Beach,_West_Coast_-_sunset_light.jpg",
+    "originalUrl": "https://upload.wikimedia.org/wikipedia/commons/a/ab/009_NZ_Southern_Alps_mountain_landscape_in_New_Zealand_seen_from_Gillespies_Beach%2C_West_Coast_-_sunset_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+    "license": {
+      "name": "CC-BY-3.0",
+      "url": "https://creativecommons.org/licenses/by/3.0/"
+    },
+    "testedVariantSha256": "e1cb589eb0ac4f3e091dd0b6e9a5f1cfa043081fef78f176c7938cd483fbdf01"
+  },
+  "caption": "Marek Ślusarczyk ( Tupungato ) Photo portfolio. 009 NZ Southern Alps mountain landscape in New Zealand seen from Gillespies Beach, West Coast - sunset light.jpg. Source CC-BY-3.0",
+  "sourceLink": "https://commons.wikimedia.org/wiki/File:009_NZ_Southern_Alps_mountain_landscape_in_New_Zealand_seen_from_Gillespies_Beach,_West_Coast_-_sunset_light.jpg",
+  "licenseLink": "https://creativecommons.org/licenses/by/3.0/"
+}

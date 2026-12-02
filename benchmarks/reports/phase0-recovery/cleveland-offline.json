@@ -1,0 +1,30 @@
+{
+  "kind": "isolated provider fixture, not product backup",
+  "offline": true,
+  "hash": "5c55edbbe6038ceeee5fe443a33f8e0978259bfedebb427b6757065be470a3f9",
+  "width": 1536,
+  "height": 1931,
+  "credit": {
+    "provider": "Cleveland Museum of Art",
+    "title": "Virgin and Child in a Landscape",
+    "author": "Jan Gossaert and an anonymous Flemish landscape painter",
+    "source": "Cleveland Museum of Art, accession 1972.47",
+    "descriptionPageUrl": "https://clevelandart.org/art/1972.47",
+    "originalUrl": "https://openaccess-cdn.clevelandart.org/1972.47/1972.47_full.tif",
+    "testedVariantUrl": "https://openaccess-cdn.clevelandart.org/1972.47/1972.47_print.jpg",
+    "testedVariantSha256": "5c55edbbe6038ceeee5fe443a33f8e0978259bfedebb427b6757065be470a3f9",
+    "license": {
+      "name": "CC0",
+      "version": "1.0",
+      "spdxId": "CC0-1.0",
+      "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "attributionRequired": false
+    },
+    "checkedAt": "2026-12-01",
+    "bytesIncluded": false,
+    "notes": "Public API returned share_license_status=CC0. The print JPEG decoded successfully; the full TIFF was not fetched."
+  },
+  "caption": "Jan Gossaert and an anonymous Flemish landscape painter. Virgin and Child in a Landscape. Source CC0",
+  "sourceLink": "https://clevelandart.org/art/1972.47",
+  "licenseLink": "https://creativecommons.org/publicdomain/zero/1.0/"
+}

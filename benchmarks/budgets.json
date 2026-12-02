@@ -1,0 +1,19 @@
+{
+  "status": "initial hypotheses, not shared-CI thresholds",
+  "warm_fcp_ms_exclusive": 50,
+  "cold_fcp_ms_exclusive": 100,
+  "warm_wallpaper_presentation_ms_exclusive": 150,
+  "startup_uncompressed_javascript_bytes_exclusive": 30000,
+  "startup_uncompressed_css_bytes_exclusive": 15000,
+  "idle_js_heap_bytes_exclusive": 5000000,
+  "animation_fps_target": 60,
+  "cumulative_layout_shift_target": 0,
+  "required_startup_network_requests": 0,
+  "unnecessary_content_scripts": 0,
+  "continuous_background_execution": 0,
+  "idle_cpu_target": "as close to zero as possible; report unrounded observations",
+  "idle_window": "60 seconds after the dashboard is usable, excluding interaction",
+  "cpu_observation_precision": "raw cgroup cpu.stat usage_usec; report the observed delta without rounding to zero",
+  "clock_widget_minute_tick": "report separately when a minute boundary occurs in the idle window",
+  "regression_threshold": "derive from randomized paired control variation, not shared-CI wall time"
+}

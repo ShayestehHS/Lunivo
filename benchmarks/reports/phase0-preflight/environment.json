@@ -1,0 +1,10 @@
+{
+  "functionalBrowser": "Google Chrome for Testing 149.0.7827.55 ",
+  "driver": "playwright-core@1.58.2",
+  "node": "v24.22.0",
+  "kernel": "Linux 6.8.0-147-generic x86_64 GNU/Linux",
+  "cpu": " Intel Xeon Processor (SapphireRapids)",
+  "dockerDiskAvailableBytes": 152981504,
+  "seleniumPublicAmd64ImageCompressedBytes": 1147690018,
+  "status": "preflight only; no timing samples"
+}

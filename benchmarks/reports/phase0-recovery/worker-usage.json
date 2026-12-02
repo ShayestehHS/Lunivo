@@ -1,0 +1,40 @@
+{
+  "dispatches": [
+    {
+      "slice": "licensed",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "turns": 21,
+      "inputTokens": 74416,
+      "outputTokens": 12463,
+      "cacheReadTokens": 760704,
+      "estimatedUSD": 0.021280140000000003
+    },
+    {
+      "slice": "commercial",
+      "models": [
+        "gpt-6-luna"
+      ],
+      "turns": 17,
+      "inputTokens": 79690,
+      "outputTokens": 10463,
+      "cacheReadTokens": 723840,
+      "estimatedUSD": 0.0204389
+    },
+    {
+      "slice": "review",
+      "models": [
+        "gpt-6.2-astra"
+      ],
+      "turns": 8,
+      "inputTokens": 43505,
+      "outputTokens": 2046,
+      "cacheReadTokens": 226304,
+      "estimatedUSD": 0.5204016
+    }
+  ],
+  "count": 3,
+  "estimatedUSD": 0.5621206400000001,
+  "scope": "catalog-based child estimate; controller and billed spend unavailable"
+}

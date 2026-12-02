@@ -1,0 +1,9 @@
+body { font: 1rem system-ui; margin: 1rem; }
+main { padding: 1rem; background: linear-gradient(120deg, #dce8f4, white); color: #172439; }
+main[data-theme="dark"] { background: #172439; color: white; }
+main[data-theme="dark"] a { color: #b6dcff; }
+aside { margin-block: 1rem; }
+section { margin-block: 1rem; }
+label, iframe { display: block; margin-block: .5rem; }
+iframe { max-width: 100%; }
+button:enabled { cursor: pointer; }

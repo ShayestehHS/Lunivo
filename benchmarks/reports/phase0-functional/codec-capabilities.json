@@ -1,0 +1,33 @@
+{
+  "dimensions": [
+    640,
+    360
+  ],
+  "quality": 0.82,
+  "encodings": [
+    {
+      "requested": "image/jpeg",
+      "actual": "image/jpeg",
+      "supported": true,
+      "bytes": 13305
+    },
+    {
+      "requested": "image/webp",
+      "actual": "image/webp",
+      "supported": true,
+      "bytes": 8456
+    },
+    {
+      "requested": "image/avif",
+      "actual": "image/png",
+      "supported": false,
+      "bytes": 39319
+    }
+  ],
+  "storage": {
+    "indexedDB": true,
+    "opfs": true,
+    "cacheStorage": true
+  },
+  "note": "Capability probe; not a matched-quality or timing comparison."
+}

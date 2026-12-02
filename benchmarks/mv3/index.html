@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>T5 local dashboard</title>
+<link rel="stylesheet" href="tab.css">
+<main>
+  <h1 id="dashboard">Local dashboard</h1>
+  <time id="clock"></time>
+  <nav aria-label="Shortcuts" id="shortcuts"><a href="https://developer.mozilla.org/">Bundled MDN</a></nav>
+</main>
+<aside aria-label="Recovery controls">
+  <button id="open-editor">Edit dashboard</button>
+  <button id="open-provider">Open provider</button>
+  <section id="editor" aria-label="Editor" hidden></section>
+  <section id="provider" aria-label="Provider" hidden></section>
+</aside>
+<template id="editor-controls">
+  <label>Title <input id="title"></label>
+  <label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
+  <label>Preview CSS <textarea id="css"></textarea></label>
+  <iframe title="Isolated CSS preview" sandbox="allow-same-origin" src="preview.html"></iframe>
+  <button id="apply">Apply</button>
+  <button id="cancel">Cancel</button>
+  <p id="edit-status" role="status"></p>
+</template>
+<template id="provider-controls">
+  <button id="bookmarks">Use Chrome bookmarks</button>
+  <label>Import JSON <textarea id="import-json"></textarea></label>
+  <button id="import">Import settings</button>
+  <button id="widget">Enable widget</button>
+  <button id="browse">Browse fixture</button>
+  <button id="save" disabled>Save sample</button>
+  <button id="resume">Resume pending save</button>
+  <p id="bookmark-status" role="status"></p>
+  <p id="provider-status" role="status"></p>
+  <p id="save-status" role="status"></p>
+</template>
+<script src="tab.js"></script>

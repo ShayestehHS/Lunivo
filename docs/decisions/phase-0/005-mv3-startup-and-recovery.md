@@ -1,0 +1,11 @@
+# ADR 005: Local startup cannot require the worker
+
+**Status:** accepted startup boundary; config backend and automatic worker recovery provisional.
+
+The [cached sandboxed Chrome record](../../../benchmarks/tests/mv3-record.json) shows the extension's clock, local wallpaper and quick link rendering offline after CDP stopped the worker. Neither lazy module nor any HTTP(S) destination was requested. Concurrent disjoint Apply actions converged across tabs; a same-field conflict retained the stale draft instead of silently overwriting. Imported CSS could not hide the editor's Apply or Cancel controls in the experiment. Keep local render, on-demand editor/provider, and worker services separate. The snapshot and asynchronous storage alternatives both rendered the saved revision; their relative cost is unmeasured, and the dual-write experiment is not a crash-safe source of truth.
+
+The loopback fixture persisted a queue across a forced worker stop and browser relaunch. Explicit Resume eventually produced one complete stored asset without duplicate concurrent requests. It also rejected an oversized response without saving bytes. This is not proof of automatic browser-start recovery, a hard kill, normal idle eviction, retry scheduling or provider access. Chrome denied or revoked browser permissions in separate checks; import with a previously granted host still required explicit enable. CSP blocked remote scripts even with host access.
+
+**Rejected:** worker-gated initial paint, relying on worker globals, artificial keep-alive and treating host grants as blanket consent. Revisit backend selection after qualified startup comparison and single-authority config crash tests. Prove automatic `runtime.onStartup` recovery in an installation mode that actually dispatches the event before recommending it.
+
+The [final controller replay](../../../benchmarks/reports/phase0-functional/mv3-record.json) also rejects the mirror write on purpose. The canonical commit remains visible across tabs and offline after browser restart without a spurious Apply error; the experimental async copy remains stale. This is evidence against dual-write as a configuration authority, not an endorsement of localStorage as the production backend.

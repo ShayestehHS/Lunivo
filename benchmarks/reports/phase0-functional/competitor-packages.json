@@ -1,0 +1,32 @@
+[
+  {
+    "name": "nighttab",
+    "version": "7.5.0",
+    "manifest_version": 3,
+    "sha256": "282ee528933284d27d0e6e8656b67315acb4ded437dc5a6a89bc5d3c2915d4d9",
+    "bytes": 1247215,
+    "override": {
+      "newtab": "index.html"
+    }
+  },
+  {
+    "name": "tabliss",
+    "version": "2.6.0",
+    "manifest_version": 3,
+    "sha256": "ddadc7546e9d595471f84438f20a21365bb704ecd566ba68642c677f7721cd16",
+    "bytes": 209059,
+    "override": {
+      "newtab": "index.html"
+    }
+  },
+  {
+    "name": "renewed",
+    "version": "1.27.0",
+    "manifest_version": 3,
+    "sha256": "dba23d64f5b22f37ddd168b9a57bdfcba224e32b363b82e4be00e9451d39a098",
+    "bytes": 1233288,
+    "override": {
+      "newtab": "app/webext.html"
+    }
+  }
+]
