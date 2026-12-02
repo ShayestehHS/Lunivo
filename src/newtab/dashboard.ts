@@ -4,16 +4,20 @@ import { registry, type Update } from '../widgets/registry.js';
 export function dashboard(host: HTMLElement) {
   const mounted = new Map<string, { widget: Widget; node: HTMLElement; update?: Update }>();
   let tick: number | undefined;
+  let previous: Config | undefined;
   function updateTime() {
     window.clearTimeout(tick);
     if (document.hidden) return;
     let hasTime = false;
-    for (const { update } of mounted.values()) {
+    let seconds = false;
+    for (const { update, widget } of mounted.values()) {
       if (!update) continue;
       update();
       hasTime = true;
+      if (previous?.clockSeconds && widget.kind === 'clock') seconds = true;
     }
-    if (hasTime) tick = window.setTimeout(updateTime, 60_000 - (Date.now() % 60_000));
+    const interval = seconds ? 1_000 : 60_000;
+    if (hasTime) tick = window.setTimeout(updateTime, interval - (Date.now() % interval));
   }
   document.addEventListener('visibilitychange', updateTime);
   window.addEventListener('pageshow', updateTime);
@@ -25,6 +29,11 @@ export function dashboard(host: HTMLElement) {
     root.dataset.surface = config.surface;
     root.dataset.spacing = config.spacing;
     root.dataset.typeface = config.typeface;
+    root.dataset.clockSize = config.clockSize;
+    root.dataset.alignment = config.alignment;
+    const clockChanged = previous?.clockFormat !== config.clockFormat || previous?.clockSeconds !== config.clockSeconds;
+    const dateChanged = previous?.dateFormat !== config.dateFormat;
+    previous = config;
     const keep = new Set<string>();
     let cursor = host.firstElementChild;
     for (const widget of config.widgets) {
@@ -32,7 +41,8 @@ export function dashboard(host: HTMLElement) {
       keep.add(widget.id);
       let entry = mounted.get(widget.id);
       if (entry && entry.widget !== widget && JSON.stringify(entry.widget) === JSON.stringify(widget)) entry.widget = widget;
-      if (!entry || entry.widget !== widget) {
+      const formatChanged = widget.kind === 'clock' ? clockChanged : widget.kind === 'date' && dateChanged;
+      if (!entry || entry.widget !== widget || formatChanged) {
         const node = document.createElement('section');
         node.dataset.widget = widget.kind;
         node.setAttribute('aria-label', widget.title);
@@ -40,7 +50,7 @@ export function dashboard(host: HTMLElement) {
         node.dataset.surface = widget.surface;
         if (entry && entry.node === cursor) cursor = entry.node.nextElementSibling;
         entry?.node.remove();
-        const update = registry[widget.kind](node, widget) || undefined;
+        const update = registry[widget.kind](node, widget, config) || undefined;
         update?.();
         entry = { widget, node, update };
         mounted.set(widget.id, entry);

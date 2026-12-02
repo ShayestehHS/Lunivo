@@ -1,17 +1,23 @@
-import type { Widget, WidgetKind } from '../core/config.js';
+import type { Config, Widget, WidgetKind } from '../core/config.js';
 
 export type Update = () => void;
-export const registry: Record<WidgetKind, (host: HTMLElement, widget: Widget) => Update | void> = {
-  clock(host) {
+export const registry: Record<WidgetKind, (host: HTMLElement, widget: Widget, config: Config) => Update | void> = {
+  clock(host, _, { clockFormat, clockSeconds }) {
     const time = document.createElement('time');
-    const format = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+    const format = new Intl.DateTimeFormat(undefined, {
+      hour: clockFormat === '24' ? '2-digit' : 'numeric', minute: '2-digit',
+      hourCycle: clockFormat === '24' ? 'h23' : clockFormat === '12' ? 'h12' : undefined,
+      second: clockSeconds ? '2-digit' : undefined,
+    });
     time.className = 'clock';
     host.append(time);
     return () => { const now = new Date(); time.dateTime = now.toISOString(); time.textContent = format.format(now); };
   },
-  date(host) {
+  date(host, _, { dateFormat }) {
     const time = document.createElement('time');
-    const format = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    const format = new Intl.DateTimeFormat(undefined, dateFormat === 'numeric'
+      ? { year: '2-digit', month: 'numeric', day: 'numeric' }
+      : { weekday: dateFormat, month: dateFormat, day: 'numeric' });
     time.className = 'date';
     host.append(time);
     return () => { const now = new Date(); time.dateTime = now.toISOString(); time.textContent = format.format(now); };

@@ -1,5 +1,5 @@
 import { ConfigError, decodeConfig, type Config } from '../core/config.js';
-import { readPreferences, saveDashboard, watchPreferences } from '../storage/preferences.js';
+import { readPreferences, watchPreferences } from '../storage/preferences.js';
 import type { Editor } from '../settings/editor.js';
 import { dashboard } from './dashboard.js';
 
@@ -58,8 +58,7 @@ open.addEventListener('click', async () => {
     if (!committed) return;
     editor = openEditor(committed, {
       preview: render,
-      async apply(base, draft) {
-        const saved = await saveDashboard(base, draft);
+      applied(saved) {
         if (!committed || committed.revision <= saved.revision) receive(saved);
       },
       close() {

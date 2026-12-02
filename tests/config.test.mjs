@@ -6,13 +6,13 @@ const config = () => import('../dist/unpacked/core/config.js');
 test('an empty profile follows system appearance', async () => {
   const { decodeConfig } = await config();
   const { version, revision, theme } = decodeConfig(undefined);
-  assert.deepEqual({ version, revision, theme }, { version: 2, revision: 0, theme: 'system' });
+  assert.deepEqual({ version, revision, theme }, { version: 3, revision: 0, theme: 'system' });
 });
 
 test('an unversioned theme preference migrates without losing the choice', async () => {
   const { decodeConfig } = await config();
   const { version, revision, theme } = decodeConfig({ theme: 'dark' });
-  assert.deepEqual({ version, revision, theme }, { version: 2, revision: 0, theme: 'dark' });
+  assert.deepEqual({ version, revision, theme }, { version: 3, revision: 0, theme: 'dark' });
 });
 
 test('malformed preferences are not accepted as a writable revision', async () => {
@@ -24,5 +24,5 @@ test('malformed preferences are not accepted as a writable revision', async () =
 
 test('an older build refuses to open a newer schema for editing', async () => {
   const { decodeConfig, ConfigError } = await config();
-  assert.throws(() => decodeConfig({ version: 3, revision: 3, theme: 'dark' }), { constructor: ConfigError, code: 'future' });
+  assert.throws(() => decodeConfig({ version: 4, revision: 3, theme: 'dark' }), { constructor: ConfigError, code: 'future' });
 });

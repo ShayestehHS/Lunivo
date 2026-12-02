@@ -3,7 +3,8 @@
 ## 0.3.0
 
 - Put the clock and date above centered search and shortcuts.
-- Organize settings into Appearance, Widgets, and Backup. Preview accents with color swatches, and open the drawer without motion when reduced motion is enabled.
+- Browse a single settings sheet with an animated gear and expandable widget and backup controls. Reduced motion turns off the animations.
+- Customize clock format, seconds, clock size, date format, and dashboard alignment. Existing dashboard settings and backups still load.
 - Bundle a Glacier National Park sunset as the default wallpaper. It works offline and can be replaced with a local photo.
 - Import local JPEG, PNG, and WebP wallpapers and keep their original bytes for downloads and backups.
 - Browse the offline library, mark favorites, and organize images into collections.

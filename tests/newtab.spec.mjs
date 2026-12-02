@@ -9,7 +9,7 @@ const theme = page => page.getByRole('combobox', { name: 'Theme' });
 const rendered = (page, mode) => expect(page.locator('html')).toHaveCSS('color-scheme', mode);
 const settings = page => page.getByRole('button', { name: 'Settings', exact: true });
 const apply = page => page.getByRole('button', { name: 'Apply', exact: true });
-const category = (page, name) => page.getByRole('tab', { name, exact: true });
+const disclosure = (page, name) => page.getByRole('complementary').locator('.editor-section > summary').filter({ hasText: new RegExp(`^${name}$`) });
 
 async function withProfile(run) {
   const dir = await mkdtemp(`${tmpdir()}/lunivo-test-`);
@@ -102,13 +102,14 @@ test('default clock and date read as one group above the utility widgets', async
     expect(date.y - clock.y - clock.height).toBeLessThan(search.y - date.y - date.height);
     await page.screenshot({ path: info.outputPath('desktop-dashboard.png') });
     await settings(page).click();
-    const appearance = await page.getByRole('tabpanel', { name: 'Appearance' }).boundingBox();
+    const appearance = await page.getByRole('heading', { name: 'Appearance' }).boundingBox();
     const applyBox = await apply(page).boundingBox();
     expect(appearance.y + appearance.height).toBeLessThan(applyBox.y);
     await page.screenshot({ path: info.outputPath('desktop-settings.png'), animations: 'disabled' });
-    await category(page, 'Appearance').focus();
-    await page.keyboard.press('ArrowDown');
-    await expect(category(page, 'Widgets')).toBeFocused();
+    await disclosure(page, 'Widgets').focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('button', { name: 'Add widget' })).toBeVisible();
+    await page.getByRole('combobox', { name: 'Widget type' }).scrollIntoViewIfNeeded();
     await page.screenshot({ path: info.outputPath('desktop-widgets.png'), animations: 'disabled' });
   });
 });
@@ -160,43 +161,67 @@ test('keyboard appearance choice updates both tabs and survives restart', async 
   });
 });
 
-test('settings categories retain drafts and reveal invalid fields before saving', async ({}, info) => {
+test('collapsed settings reopen invalid fields before saving', async ({}, info) => {
   await withProfile(async launch => {
     const page = await newTab(await launch({ colorScheme: 'light', reducedMotion: 'reduce', viewport: { width: 320, height: 640 } }));
     await ready(page);
     await settings(page).click();
     const drawer = page.getByRole('complementary', { name: 'Dashboard settings' });
-    await expect(drawer.getByRole('tabpanel')).toHaveCount(1);
-    await expect(category(page, 'Appearance')).toBeFocused();
+    await expect(drawer.getByRole('heading', { name: 'Dashboard settings' })).toBeFocused();
+    await expect(theme(page)).toBeVisible();
+    await expect(drawer.getByRole('switch', { name: 'Show seconds' })).toBeVisible();
     expect(await drawer.evaluate(node => node.getAnimations().length)).toBe(0);
     await drawer.getByRole('radio', { name: 'Sky' }).check();
     await expect(page.locator('html')).toHaveAttribute('data-accent', 'sky');
-    await category(page, 'Appearance').focus();
-    await page.keyboard.press('ArrowRight');
-    await expect(category(page, 'Widgets')).toBeFocused();
-    await expect(category(page, 'Widgets')).toHaveAttribute('aria-selected', 'true');
-    await expect(theme(page)).toBeHidden();
+    await expect(drawer.getByRole('button', { name: 'Add widget' })).toBeHidden();
+    await disclosure(page, 'Widgets').focus();
+    await page.keyboard.press('Enter');
+    await expect(drawer.getByRole('button', { name: 'Add widget' })).toBeVisible();
     await drawer.locator('summary').filter({ hasText: /^Clock$/ }).click();
     const title = drawer.getByRole('textbox', { name: 'Widget title' });
     await title.fill('');
-    await category(page, 'Backup').click();
+    await disclosure(page, 'Widgets').click();
+    await expect(title).toBeHidden();
+    await disclosure(page, 'Backup').click();
     await apply(page).click();
-    await expect(category(page, 'Widgets')).toHaveAttribute('aria-selected', 'true');
     await expect(title).toBeFocused();
     await title.fill('Local clock');
-    await category(page, 'Appearance').click();
+    await theme(page).scrollIntoViewIfNeeded();
     await expect(drawer.getByRole('radio', { name: 'Sky' })).toBeChecked();
-    expect(await category(page, 'Appearance').evaluate(tab => {
-      const label = document.createRange();
-      label.selectNodeContents(tab);
-      return label.getBoundingClientRect().height <= parseFloat(getComputedStyle(tab).lineHeight);
-    })).toBe(true);
     expect(await drawer.evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
-    expect(await drawer.getByRole('tabpanel').evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
+    expect(await drawer.locator('.editor-body').evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
     await page.screenshot({ path: info.outputPath('narrow-settings.png') });
     await drawer.getByRole('button', { name: 'Close settings' }).click();
     await expect(settings(page)).toBeFocused();
     await expect(page.locator('html')).not.toHaveAttribute('data-accent', 'sky');
+  });
+});
+
+test('clock, date and alignment preview locally and persist after Apply', async () => {
+  await withProfile(async launch => {
+    const context = await launch({ locale: 'en-US', timezoneId: 'UTC', reducedMotion: 'reduce' });
+    const [page, other] = await Promise.all([newTab(context), newTab(context)]);
+    await page.clock.setFixedTime(new Date('2026-07-14T23:17:26Z'));
+    const clock = page.getByRole('region', { name: 'Clock' }).locator('time');
+    const date = page.getByRole('region', { name: 'Date' }).locator('time');
+    const initialSize = parseFloat(await clock.evaluate(node => getComputedStyle(node).fontSize));
+    await settings(page).click();
+    await page.getByRole('combobox', { name: 'Clock format' }).selectOption('24');
+    await page.getByRole('switch', { name: 'Show seconds' }).check();
+    await page.getByRole('combobox', { name: 'Clock size' }).selectOption('large');
+    await page.getByRole('combobox', { name: 'Date format' }).selectOption('numeric');
+    await page.getByRole('combobox', { name: 'Dashboard alignment' }).selectOption('right');
+    await expect(clock).toHaveText('23:17:26');
+    await expect(date).toHaveText('7/14/26');
+    expect(parseFloat(await clock.evaluate(node => getComputedStyle(node).fontSize))).toBeGreaterThan(initialSize);
+    await expect(clock).toHaveCSS('text-align', 'end');
+    await expect(other.getByRole('region', { name: 'Clock' })).toHaveCSS('text-align', 'center');
+    await apply(page).click();
+    await expect(other.getByRole('region', { name: 'Clock' })).toHaveCSS('text-align', 'end');
+    await page.reload();
+    await expect(clock).toHaveText('23:17:26');
+    await expect(date).toHaveText('7/14/26');
+    await expect(clock).toHaveCSS('text-align', 'end');
   });
 });
 
@@ -232,11 +257,11 @@ test('damaged and future settings stay intact while new tabs remain usable', asy
     const context = await launch({ colorScheme: 'light' });
     const page = await newTab(context);
     await ready(page);
-    for (const config of [{ version: 1, revision: -1, theme: 'dark' }, { version: 3, revision: 4, theme: 'dark' }]) {
+    for (const config of [{ version: 1, revision: -1, theme: 'dark' }, { version: 4, revision: 4, theme: 'dark' }]) {
       await page.evaluate(config => chrome.storage.local.set({ preferences: config }), config);
       await page.reload();
       await expect(page.getByRole('heading', { name: 'Lunivo' })).toBeVisible();
-      await expect(page.getByRole('status')).toContainText(config.version === 3 ? 'newer version' : 'could not be read');
+      await expect(page.getByRole('status')).toContainText(config.version === 4 ? 'newer version' : 'could not be read');
       await expect(settings(page)).toBeDisabled();
       await rendered(page, 'light');
       expect(await page.evaluate(async () => (await chrome.storage.local.get('preferences')).preferences)).toEqual(config);
@@ -250,10 +275,10 @@ test('dashboard layout and bookmark edits persist; search navigates only on subm
     const page = await newTab(context);
     await settings(page).click();
     const editor = page.getByRole('complementary');
-    await category(page, 'Widgets').click();
+    await disclosure(page, 'Widgets').click();
     await editor.getByRole('combobox', { name: 'Widget type' }).selectOption('date');
     await editor.getByRole('button', { name: 'Add widget' }).click();
-    const newDate = editor.locator('details[open]');
+    const newDate = editor.locator('.editor-list > li > details[open]');
     await newDate.getByRole('textbox', { name: 'Widget title' }).fill('Another date');
     await newDate.getByRole('combobox', { name: 'Width' }).selectOption('wide');
     await newDate.getByRole('button', { name: /move .* up/i }).click();
@@ -281,7 +306,7 @@ test('drag, lock and backup preserve widget order across editing and reload', as
     const page = await newTab(await launch({ viewport: { width: 1280, height: 900 } }));
     await settings(page).click();
     const editor = page.getByRole('complementary');
-    await category(page, 'Widgets').click();
+    await disclosure(page, 'Widgets').click();
     const rows = editor.locator('ol.editor-list').first().locator(':scope > li');
     const order = () => page.locator('#dashboard > section').evaluateAll(nodes => nodes.map(node => node.dataset.widget));
     const reordered = ['date', 'clock', 'search', 'bookmarks'];
@@ -291,7 +316,7 @@ test('drag, lock and backup preserve widget order across editing and reload', as
     await rows.nth(1).locator('summary').click();
     await editor.getByRole('textbox', { name: 'Widget title' }).fill('My clock');
     await expect(editor.getByRole('combobox', { name: 'Width', exact: true })).toBeDisabled();
-    await category(page, 'Backup').click();
+    await disclosure(page, 'Backup').click();
     const download = page.waitForEvent('download');
     await editor.getByRole('button', { name: 'Export dashboard' }).click();
     const backup = await readFile(await (await download).path());
