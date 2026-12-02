@@ -189,8 +189,8 @@ test('settings categories retain drafts and reveal invalid fields before saving'
     expect(await category(page, 'Appearance').evaluate(tab => {
       const label = document.createRange();
       label.selectNodeContents(tab);
-      return label.getClientRects().length;
-    })).toBe(1);
+      return label.getBoundingClientRect().height <= parseFloat(getComputedStyle(tab).lineHeight);
+    })).toBe(true);
     expect(await drawer.evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
     expect(await drawer.getByRole('tabpanel').evaluate(node => node.scrollWidth - node.clientWidth)).toBe(0);
     await page.screenshot({ path: info.outputPath('narrow-settings.png') });
