@@ -1,6 +1,6 @@
 # Phase 0 exit report
 
-**Phase 0 is not cleared. Phase 1 has not started.** Only experimental code was added. The approved [plan](../superpowers/plans/2026-12-01-phase-0.md) and [specification](../superpowers/specs/lunivo.md) remain the authority. See the [execution ledger](phase-0-ledger.md) for model routing, verification and usage.
+**Phase 0 is not cleared.** This report describes the experimental work and its open gates. Production foundation work was separately authorized; see [Phase 1](phase-1.md). The approved [plan](../superpowers/plans/2026-12-01-phase-0.md) and [specification](../superpowers/specs/lunivo.md) remain the authority for Phase 0. See the [execution ledger](phase-0-ledger.md) for model routing, verification and usage.
 
 | Plan task | Disposition | Evidence and remaining gate |
 |---|---|---|
@@ -37,4 +37,4 @@ Do not silently remove Discover, ship a backend, use a real user's browser profi
 
 - **Browser:** [CfT 157 checksum and sandbox](../../benchmarks/reports/phase0-recovery/browser.json), [stock/minimal controls](../../benchmarks/reports/phase0-recovery/chrome157-controls.json). These are compatible sandboxed host smokes, not qualified 2 vCPU/2 GiB measurements. Disk is no longer the observed blocker. No matching 158 archive/private source was provided in this pass; 46 other containers were running at the check. [ADR 002](../decisions/phase-0/002-benchmark-qualification.md) records the local archive and checksum build path; current preflight refuses. No retiming or framework selection.
 - **Photo Discover:** [Updated source-by-source matrix](../research/provider-recovery.md). The [live replay](../../benchmarks/reports/phase0-recovery/openverse-offline.json) found a landscape using anonymous Openverse search, verified the Commons origin license and revision, explicitly fetched one 2430×1620 JPEG, and decoded those exact bytes with license and creator metadata after Chrome restarted offline. Cleveland is an art supplement, not the only catalog. General rollout remains open: reviewed scope, provider disclosures, actual extension permissions and regional connectivity, load/availability, and backup round-trip still need proof. Opening Discover is not consent for prefetch.
-- **Release delivery:** The [specification](../superpowers/specs/lunivo.md) now reserves `releases/latest/` for verified product deliverables. No installable product exists; no prototype was published into that folder.
+- **Release delivery:** No Phase 0 prototype was published into `releases/latest/`. The [Phase 1 test build](phase-1.md) uses that path for the verified extension.

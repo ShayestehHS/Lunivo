@@ -3,6 +3,8 @@ node_modules
 dist/
 test-results/
 playwright-report/
+/releases/latest/
+/releases/.lunivo-*/
 .env
 .env.*
 !.env.example

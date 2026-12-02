@@ -1,0 +1,91 @@
+@layer tokens, page;
+
+@layer tokens {
+  :root {
+    color-scheme: light;
+    --ink: light-dark(#273634, #e0ece7);
+    --sky: light-dark(#f0f3eb, #171f2b);
+    --horizon: light-dark(#dceae3, #203b3d);
+    --surface: light-dark(#edf2ec, #263a3c);
+    --surface-hover: light-dark(#dce8df, #30494a);
+    --surface-active: light-dark(#d0e0d5, #385556);
+    --edge: light-dark(#647870, #839b90);
+    --focus: light-dark(#18694d, #a5e1c4);
+    --muted: light-dark(#465c53, #b6ccc1);
+    --space: clamp(1rem, 3vw, 2.5rem);
+    --radius: 0.375rem;
+    --ui-font: system-ui, sans-serif;
+    --display-font: Georgia, ui-serif, serif;
+  }
+
+  :root[data-theme='dark'] { color-scheme: dark; }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) { color-scheme: dark; }
+  }
+}
+
+@layer page {
+  body {
+    display: grid;
+    grid-template-rows: 1fr auto;
+    min-block-size: 100dvh;
+    margin: 0;
+    background: linear-gradient(162deg, var(--sky) 24%, var(--horizon) 100%);
+    color: var(--ink);
+    font: 1rem/1.5 var(--ui-font);
+  }
+
+  main {
+    display: grid;
+    place-items: center;
+    padding: var(--space);
+  }
+
+  h1 {
+    margin: 0;
+    text-align: center;
+    font: 400 clamp(2.75rem, 8vw, 5.5rem) / 1.08 var(--display-font);
+    letter-spacing: -0.035em;
+    overflow-wrap: anywhere;
+  }
+
+  footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: baseline;
+    gap: 0.625rem 1rem;
+    padding: var(--space);
+    color: var(--muted);
+    font-size: 0.875rem;
+  }
+
+  #status { margin: 0; }
+
+  .theme-control {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.625rem;
+  }
+
+  select {
+    min-block-size: 2.75rem;
+    padding-inline: 0.625rem;
+    border: 1px solid var(--edge);
+    border-radius: var(--radius);
+    background-color: var(--surface);
+    color: var(--ink);
+    font: inherit;
+  }
+
+  select:enabled { cursor: pointer; }
+  select:enabled:hover { background-color: var(--surface-hover); }
+  select:enabled:active { background-color: var(--surface-active); }
+  select:disabled { color: var(--muted); }
+
+  select:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
+}

@@ -1,0 +1,76 @@
+name: CI and beta releases
+
+on:
+  pull_request:
+    branches: [master]
+  push:
+    branches: [master]
+    tags: ['v*-beta.*']
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Validate beta tag
+        if: github.ref_type == 'tag'
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          tag_pattern='^v[0-9]+\.[0-9]+\.[0-9]+-beta\.[1-9][0-9]*$'
+          if [[ ! "$GITHUB_REF_NAME" =~ $tag_pattern || "$GITHUB_REF_NAME" != "v${version}-beta."* ]]; then
+            echo "Expected a v${version}-beta.N tag where N is a positive integer." >&2
+            exit 1
+          fi
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run package
+      - name: Verify installable ZIP
+        run: |
+          cd releases/latest
+          sha256sum -c SHA256SUMS
+          unzip -t lunivo.zip
+      - name: Prepare release downloads
+        if: github.ref_type == 'tag'
+        run: |
+          assets="$RUNNER_TEMP/lunivo-release"
+          mkdir "$assets"
+          cp releases/latest/{lunivo.zip,build-info.json,CHANGELOG.md} "$assets/"
+          cd "$assets"
+          sha256sum lunivo.zip build-info.json CHANGELOG.md > SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        if: github.ref_type == 'tag'
+        with:
+          name: lunivo-release
+          path: ${{ runner.temp }}/lunivo-release/
+          if-no-files-found: error
+
+  publish:
+    needs: verify
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    runs-on: ubuntu-22.04
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: lunivo-release
+      - name: Publish GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c SHA256SUMS
+          gh release create "$GITHUB_REF_NAME" lunivo.zip SHA256SUMS build-info.json CHANGELOG.md \
+            --repo "$GITHUB_REPOSITORY" --verify-tag --prerelease --latest=false \
+            --title "Lunivo $GITHUB_REF_NAME" \
+            --notes 'Download and extract lunivo.zip. In chrome://extensions, enable Developer mode, choose Load unpacked, and select the extracted directory. See the attached changelog for this beta’s contents. This is not a Chrome Web Store release.'
