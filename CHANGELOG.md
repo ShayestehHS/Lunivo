@@ -7,6 +7,7 @@
 - Import local JPEG, PNG, and WebP wallpapers and keep their original bytes for downloads and backups.
 - Browse the offline library, mark favorites, and organize images into collections.
 - Rotate wallpapers on new tabs, browser startup, or a schedule. Adjust framing, dimming, and crossfade.
+- Clear the previous save confirmation while a new wallpaper setting is being saved.
 - Set a storage limit and export or restore the wallpaper library. No automatic deletion of local images.
 
 ## 0.2.0

@@ -90,6 +90,7 @@ export async function openWallpapers(): Promise<void> {
     renderControls(); renderGallery();
   }
   async function perform(run: () => Promise<unknown>, message: string) {
+    info.textContent = '';
     try { await run(); await refresh(); info.textContent = message; }
     catch (error) { info.textContent = error instanceof Error ? error.message : 'Wallpaper changes could not be saved.'; }
   }

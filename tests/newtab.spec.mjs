@@ -350,7 +350,14 @@ test('local wallpaper import, deduplication, collection rotation and offline res
     await resumed.bringToFront();
     await resumedLibrary.getByText('Rotation and appearance', { exact: true }).click();
     await resumedLibrary.getByLabel('Rotate').selectOption('startup');
+    await resumed.evaluate(() => {
+      const status = document.querySelector('.wallpaper-library [role="status"]');
+      window.rotationStatusOnSubmit = new Promise(resolve => {
+        document.addEventListener('submit', () => resolve(status.textContent), { once: true });
+      });
+    });
     await resumedLibrary.getByRole('button', { name: 'Save rotation' }).click();
+    expect(await resumed.evaluate(() => window.rotationStatusOnSubmit)).not.toBe('Rotation saved.');
     await expect(resumedLibrary.getByRole('status')).toHaveText('Rotation saved.');
     context = await launch({ offline: true });
     const firstAtStartup = await newTab(context);
