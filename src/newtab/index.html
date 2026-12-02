@@ -8,19 +8,15 @@
     <script type="module" src="./main.js"></script>
   </head>
   <body>
+    <div id="wallpaper" aria-hidden="true"></div>
     <main>
       <h1>Lunivo</h1>
+      <div id="dashboard"></div>
     </main>
     <footer>
       <p role="status" id="status"></p>
-      <label class="theme-control">
-        Theme
-        <select id="theme" disabled>
-          <option value="system">System</option>
-          <option value="light">Light</option>
-          <option value="dark">Dark</option>
-        </select>
-      </label>
+      <button id="wallpapers" type="button">Wallpapers</button>
+      <button id="settings" type="button" disabled>Settings</button>
     </footer>
   </body>
 </html>

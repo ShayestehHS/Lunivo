@@ -32,14 +32,18 @@ async function files(dir, prefix = '') {
 }
 
 const paths = await files(source);
-const sizes = { javascript: 0, css: 0 };
+const sizes = { javascript: 0, wallpaperStartupJavaScript: 0, css: 0, deferredJavaScript: 0 };
 for (const path of paths) {
-  if (path.endsWith('.js')) sizes.javascript += (await readFile(join(source, path))).length;
+  if (path.endsWith('.js')) {
+    const bucket = /^wallpapers\/(view|store|rotation)\.js$/.test(path) ? 'wallpaperStartupJavaScript'
+      : /^(settings|wallpapers)\//.test(path) ? 'deferredJavaScript' : 'javascript';
+    sizes[bucket] += (await readFile(join(source, path))).length;
+  }
   if (path.endsWith('.css')) sizes.css += (await readFile(join(source, path))).length;
 }
 const budgets = JSON.parse(await readFile('benchmarks/budgets.json', 'utf8'));
-if (sizes.javascript >= budgets.startup_uncompressed_javascript_bytes_exclusive || sizes.css >= budgets.startup_uncompressed_css_bytes_exclusive) {
-  throw new Error(`Extension assets exceed the Phase 1 startup size limits: ${JSON.stringify(sizes)}`);
+if (sizes.javascript + sizes.wallpaperStartupJavaScript >= budgets.startup_uncompressed_javascript_bytes_exclusive || sizes.css >= budgets.startup_uncompressed_css_bytes_exclusive) {
+  throw new Error(`Extension assets exceed the startup size limits: ${JSON.stringify(sizes)}`);
 }
 
 const { version } = JSON.parse(await readFile(join(source, 'manifest.json'), 'utf8'));
@@ -62,9 +66,9 @@ with ZipFile(out / 'lunivo.zip', 'w') as archive:
         archive.writestr(path, (out / 'unpacked' / path).read_bytes())
 `, stage, ...paths], { stdio: 'inherit' });
   const info = {
-    version, ...buildSource, buildDate: new Date().toISOString(), phase: 1,
+    version, ...buildSource, buildDate: new Date().toISOString(), phase: 3,
     verification: { status: 'passed', commands: ['npm run check', 'npm test'], browserVersion, sizes },
-    limitations: ['Unpacked test build; not a Chrome Web Store release.', 'Phase 2+ dashboard and wallpaper features are not included.', 'Absolute performance budgets have not been qualified.'],
+    limitations: ['Unpacked test build; not a Chrome Web Store release.', 'Online Discover and advanced transitions are not included.', 'Absolute performance budgets have not been qualified.'],
   };
   await writeFile(join(stage, 'build-info.json'), `${JSON.stringify(info, null, 2)}\n`);
   await writeFile(join(stage, 'CHANGELOG.md'), changelog);

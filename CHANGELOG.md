@@ -1,5 +1,19 @@
 # Changelog
 
+## 0.3.0
+
+- Import local JPEG, PNG, and WebP wallpapers and keep their original bytes for downloads and backups.
+- Browse the offline library, mark favorites, and organize images into collections.
+- Rotate wallpapers on new tabs, browser startup, or a schedule. Adjust framing, dimming, and crossfade.
+- Set a storage limit and export or restore the wallpaper library. No automatic deletion of local images.
+
+## 0.2.0
+
+- Add a clock, date, Google search, and bookmark shortcuts to the new tab.
+- Arrange, resize, hide, or duplicate widgets. Customize spacing, palette, typography, and widget surfaces.
+- Edit in a private preview. Apply changes to all open Lunivo tabs without overwriting conflicting changes from another tab.
+- Add and edit bookmarks, optionally import from Chrome, and back up your dashboard as JSON.
+
 ## 0.1.0
 
 - Add an unpacked Chrome new-tab override that opens offline.

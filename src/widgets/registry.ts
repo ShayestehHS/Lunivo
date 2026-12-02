@@ -1,0 +1,66 @@
+import type { Widget, WidgetKind } from '../core/config.js';
+
+export type Update = () => void;
+export const registry: Record<WidgetKind, (host: HTMLElement, widget: Widget) => Update | void> = {
+  clock(host) {
+    const time = document.createElement('time');
+    const format = new Intl.DateTimeFormat(undefined, { hour: 'numeric', minute: '2-digit' });
+    time.className = 'clock';
+    host.append(time);
+    return () => { const now = new Date(); time.dateTime = now.toISOString(); time.textContent = format.format(now); };
+  },
+  date(host) {
+    const time = document.createElement('time');
+    const format = new Intl.DateTimeFormat(undefined, { weekday: 'long', month: 'long', day: 'numeric' });
+    time.className = 'date';
+    host.append(time);
+    return () => { const now = new Date(); time.dateTime = now.toISOString(); time.textContent = format.format(now); };
+  },
+  search(host, widget) {
+    const form = document.createElement('form');
+    form.role = 'search';
+    const label = document.createElement('label');
+    const input = document.createElement('input');
+    input.type = 'search';
+    input.required = true;
+    input.maxLength = 500;
+    label.append(widget.title, input);
+    const button = document.createElement('button');
+    button.textContent = 'Search';
+    form.append(label, button);
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const query = input.value.trim();
+      if (!query) { input.focus(); return; }
+      const url = new URL('https://www.google.com/search');
+      url.searchParams.set('q', query);
+      location.assign(url);
+    });
+    host.append(form);
+  },
+  bookmarks(host, widget) {
+    const group = document.createElement('details');
+    group.open = true;
+    const summary = document.createElement('summary');
+    summary.textContent = widget.title;
+    group.append(summary);
+    if (!widget.links.length) {
+      const empty = document.createElement('p');
+      empty.textContent = 'No bookmarks yet. Add one in Settings.';
+      group.append(empty);
+    } else {
+      const list = document.createElement('ul');
+      list.className = `links ${widget.presentation}`;
+      for (const bookmark of widget.links) {
+        const item = document.createElement('li');
+        const link = document.createElement('a');
+        link.href = bookmark.url;
+        link.textContent = bookmark.title;
+        item.append(link);
+        list.append(item);
+      }
+      group.append(list);
+    }
+    host.append(group);
+  },
+};
