@@ -2,8 +2,8 @@
 
 ## 0.3.0
 
-- Bring the clock and date together, simplify search and shortcuts, and make the settings drawer easier to scan.
-- Let local wallpapers show through behind the dashboard while keeping text readable.
+- Put the clock and date above centered search and shortcuts, and group the controls in a quieter settings drawer.
+- Bundle a Glacier National Park sunset as the default wallpaper. It works offline and can be replaced with a local photo.
 - Import local JPEG, PNG, and WebP wallpapers and keep their original bytes for downloads and backups.
 - Browse the offline library, mark favorites, and organize images into collections.
 - Rotate wallpapers on new tabs, browser startup, or a schedule. Adjust framing, dimming, and crossfade.

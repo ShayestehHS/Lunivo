@@ -13,6 +13,8 @@ Chrome permits only one active new-tab override. If another extension wins, disa
 
 Open **Wallpapers** to import JPEG, PNG, or WebP images. Set an image immediately, or rotate through the library, favorites, or collections. Use **Wallpaper backup** to export or restore the library with its originals and collection membership. Imported images never leave Chrome.
 
+The bundled default wallpaper is a cropped WebP of [Sunset from Going-to-the-Sun Road](https://commons.wikimedia.org/wiki/File:Sunset_from_Going-to-the-Sun_Road_(43211200684).jpg), a public-domain photograph by Glacier National Park / U.S. National Park Service. It loads from the extension, not from Wikimedia.
+
 ## Develop and verify
 
 Use Node.js 22+ and Chrome for Testing. Python 3 is needed only for packaging.

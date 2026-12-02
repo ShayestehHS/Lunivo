@@ -27,11 +27,15 @@ export const registry: Record<WidgetKind, (host: HTMLElement, widget: Widget) =>
     const caption = document.createElement('span');
     caption.className = 'visually-hidden';
     caption.textContent = widget.title;
-    input.placeholder = widget.title;
+    input.placeholder = widget.title === 'Search' ? 'Search the web' : widget.title;
     label.append(caption, input);
     const button = document.createElement('button');
     button.type = 'submit';
-    button.textContent = 'Search';
+    button.setAttribute('aria-label', 'Search');
+    const icon = document.createElement('span');
+    icon.className = 'search-icon';
+    icon.setAttribute('aria-hidden', 'true');
+    button.append(icon);
     form.append(label, button);
     form.addEventListener('submit', event => {
       event.preventDefault();
@@ -61,6 +65,13 @@ export const registry: Record<WidgetKind, (host: HTMLElement, widget: Widget) =>
         const link = document.createElement('a');
         link.href = bookmark.url;
         link.textContent = bookmark.title;
+        if (widget.presentation === 'grid') {
+          const mark = document.createElement('span');
+          mark.className = 'shortcut-mark';
+          mark.setAttribute('aria-hidden', 'true');
+          mark.textContent = bookmark.title.match(/^[\p{L}\p{N}]/u)?.[0]?.toUpperCase() ?? '·';
+          link.prepend(mark);
+        }
         item.append(link);
         list.append(item);
       }

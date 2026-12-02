@@ -13,4 +13,5 @@ await Promise.all([
   writeFile(`${output}/manifest.json`, `${JSON.stringify(manifest, null, 2)}\n`),
   copyFile('src/newtab/index.html', `${output}/newtab/index.html`),
   copyFile('src/newtab/newtab.css', `${output}/newtab/newtab.css`),
+  copyFile('src/newtab/glacier.webp', `${output}/newtab/glacier.webp`),
 ]);

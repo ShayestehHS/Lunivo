@@ -208,7 +208,7 @@ export async function openWallpapers(): Promise<void> {
     });
     form.append(field('Rotate', mode), field('Interval (minutes)', minutes), field('Rotation source', source), ...collections.map(group => group.label),
       field('Playback order', order), field('Update already open tabs automatically', sync), el('button', 'Save rotation'),
-      action('Next wallpaper', () => void perform(() => rotate('manual'), 'Rotation checked.')), action('Clear wallpaper', () => void perform(() => selectWallpaper(''), 'Wallpaper cleared.')));
+      action('Next wallpaper', () => void perform(() => rotate('manual'), 'Rotation checked.')), action('Use default wallpaper', () => void perform(() => selectWallpaper(''), 'Default wallpaper selected.')));
     form.onsubmit = event => {
       event.preventDefault();
       const selected = collections.filter(group => group.input.checked).map(group => group.input.value);

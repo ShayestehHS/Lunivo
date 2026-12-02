@@ -39,7 +39,7 @@ export function newWidget(kind: WidgetKind, id: string): Widget {
 }
 
 function defaults(theme: ThemeMode = 'system', revision = 0): Config {
-  return { version: 2, revision, theme, spacing: 'relaxed', accent: 'sage', surface: 'plain', typeface: 'serif', locked: false,
+  return { version: 2, revision, theme, spacing: 'relaxed', accent: 'sage', surface: 'plain', typeface: 'system', locked: false,
     widgets: widgetKinds.map(kind => ({ ...newWidget(kind, kind), width: kind === 'clock' || kind === 'date' ? 'wide' : 'normal',
       links: kind === 'bookmarks' ? starters : [] })) };
 }

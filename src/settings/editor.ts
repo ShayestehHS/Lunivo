@@ -103,6 +103,8 @@ export function openEditor(base: Config, actions: Actions): Editor {
   const title = element('h2', 'Dashboard settings');
   title.id = 'editor-title';
   title.tabIndex = -1;
+  const header = element('header');
+  header.append(title, element('p', 'Preview changes here before applying them to all tabs.'));
   const form = element('form');
   const body = element('fieldset');
   body.className = 'editor-body';
@@ -115,7 +117,7 @@ export function openEditor(base: Config, actions: Actions): Editor {
   apply.type = 'submit';
   bar.append(status, cancel, apply);
   form.append(body, bar);
-  panel.append(title, form);
+  panel.append(header, form);
   document.body.append(panel);
   document.body.classList.add('editing');
   const initial = decodeConfig(undefined);

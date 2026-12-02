@@ -53,6 +53,8 @@ test('the unpacked override opens offline with no remote requests or worker', as
     await expect(page.getByRole('heading', { name: 'Lunivo' })).toBeVisible();
     await ready(page);
     await rendered(page, 'dark');
+    const cover = page.locator('#default-cover img');
+    await expect.poll(() => cover.evaluate(image => image.complete && image.naturalWidth > 0)).toBe(true);
     await expect(page.getByRole('region', { name: 'Clock' }).locator('time')).not.toBeEmpty();
     await expect(page.getByRole('region', { name: 'Date' }).locator('time')).not.toBeEmpty();
     await expect(page.getByRole('link', { name: 'Wikipedia' })).toBeVisible();
@@ -91,6 +93,9 @@ test('default clock and date read as one group above the utility widgets', async
     const clock = await page.getByRole('region', { name: 'Clock' }).locator('time').boundingBox();
     const date = await page.getByRole('region', { name: 'Date' }).locator('time').boundingBox();
     const search = await page.getByRole('searchbox').boundingBox();
+    const searchForm = await page.getByRole('search').boundingBox();
+    expect(clock.y).toBeLessThan(216);
+    expect(Math.abs(searchForm.x + searchForm.width / 2 - 720)).toBeLessThan(2);
     expect(date.y - clock.y - clock.height).toBeLessThan(12);
     expect(date.y - clock.y - clock.height).toBeLessThan(search.y - date.y - date.height);
     await page.screenshot({ path: info.outputPath('desktop-dashboard.png') });
@@ -364,5 +369,12 @@ test('local wallpaper import, deduplication, collection rotation and offline res
     await expect(wall(firstAtStartup)).toHaveAttribute('data-wallpaper', rotated);
     const secondAtStartup = await newTab(context);
     await expect(wall(secondAtStartup)).toHaveAttribute('data-wallpaper', rotated);
+    await expect(secondAtStartup.locator('#default-cover')).toBeHidden();
+    const startupLibrary = await open(secondAtStartup);
+    await startupLibrary.getByText('Rotation and appearance', { exact: true }).click();
+    await startupLibrary.getByRole('button', { name: 'Use default wallpaper' }).click();
+    await expect(startupLibrary.getByRole('status')).toHaveText('Default wallpaper selected.');
+    await startupLibrary.getByRole('button', { name: 'Close', exact: true }).click();
+    await expect(secondAtStartup.locator('#default-cover')).toBeVisible();
   });
 });
